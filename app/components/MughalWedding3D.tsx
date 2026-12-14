@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import SectionHeader from "./SectionHeader";
 import inviteData from "../data/mughalInvite.json";
 
-type Beat = "intro" | "screen1" | "screen2";
+type Beat = "intro" | "screen1" | "screen2" | "embed";
 
 export default function MughalWedding3D() {
   const [beat, setBeat] = useState<Beat>("screen1");
@@ -44,6 +44,7 @@ export default function MughalWedding3D() {
               { id: "intro", label: "01 Push-In" },
               { id: "screen1", label: "02 Couple" },
               { id: "screen2", label: "03 Date & Venue" },
+              { id: "embed", label: "Original Pin" },
             ] as const
           ).map((b) => (
             <button
@@ -71,7 +72,20 @@ export default function MughalWedding3D() {
           </button>
         </div>
 
-        {/* 9:16 3D Stage */}
+        {beat === "embed" ? (
+          <div className="w-full max-w-[600px] rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.85)] border border-[#d4af7a]/30 bg-white">
+            <iframe
+              src="https://assets.pinterest.com/ext/embed.html?id=941111653407531531"
+              height="1167"
+              width="600"
+              frameBorder="0"
+              scrolling="no"
+              className="w-full"
+              title="Pinterest Wedding Invite"
+            />
+          </div>
+        ) : (
+        /* 9:16 3D Stage */
         <div
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
@@ -254,6 +268,7 @@ export default function MughalWedding3D() {
             </svg>
           </div>
         </div>
+        )}
       </div>
     </section>
   );
