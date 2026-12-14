@@ -1,256 +1,207 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Sparkles } from "@react-three/drei";
+import * as THREE from "three";
 import SectionHeader from "./SectionHeader";
-import inviteData from "../data/mughalInvite.json";
 
-type Beat = "intro" | "screen1" | "screen2" | "embed";
+function MughalArchway() {
+  const groupRef = useRef<THREE.Group>(null);
 
-export default function MughalWedding3D() {
-  const [beat, setBeat] = useState<Beat>("intro");
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [autoPlay, setAutoPlay] = useState(true);
-  const [progress, setProgress] = useState(0);
+  // Carved Mughal Scalloped (Cusped) Archway Geometry
+  const archGeometry = useMemo(() => {
+    const outer = new THREE.Shape();
+    outer.moveTo(-2.4, -3.2);
+    outer.lineTo(-2.4, 3.3);
+    outer.lineTo(2.4, 3.3);
+    outer.lineTo(2.4, -3.2);
+    outer.lineTo(1.75, -3.2);
+    outer.lineTo(1.75, 0.8);
 
-  // 13.17s cinematic 3D timeline
-  useEffect(() => {
-    if (!autoPlay || beat === "embed") return;
-    let raf = 0;
-    const start = performance.now();
-    const duration = inviteData.durationSeconds * 1000;
+    // Scalloped inner curve (right to left)
+    outer.quadraticCurveTo(1.65, 1.45, 1.2, 1.65);
+    outer.quadraticCurveTo(0.9, 2.15, 0.45, 2.25);
+    outer.quadraticCurveTo(0.2, 2.65, 0, 2.75);
+    outer.quadraticCurveTo(-0.2, 2.65, -0.45, 2.25);
+    outer.quadraticCurveTo(-0.9, 2.15, -1.2, 1.65);
+    outer.quadraticCurveTo(-1.65, 1.45, -1.75, 0.8);
 
-    const tick = (now: number) => {
-      const elapsed = Math.min(now - start, duration);
-      const p = elapsed / duration;
-      setProgress(p);
+    outer.lineTo(-1.75, -3.2);
+    outer.closePath();
 
-      if (elapsed < 3800) {
-        setBeat("intro");
-      } else if (elapsed < 8500) {
-        setBeat("screen1");
-      } else {
-        setBeat("screen2");
-      }
+    return new THREE.ExtrudeGeometry(outer, {
+      depth: 0.45,
+      bevelEnabled: true,
+      bevelThickness: 0.05,
+      bevelSize: 0.04,
+      bevelSegments: 3,
+    });
+  }, []);
 
-      if (elapsed < duration) {
-        raf = requestAnimationFrame(tick);
-      }
-    };
+  useFrame(({ clock }) => {
+    if (groupRef.current) {
+      groupRef.current.rotation.y = Math.sin(clock.getElapsedTime() * 0.35) * 0.04;
+    }
+  });
 
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [autoPlay, beat === "embed"]);
-
-  const handleReplay = () => {
-    setAutoPlay(false);
-    setProgress(0);
-    setBeat("intro");
-    setTimeout(() => setAutoPlay(true), 20);
-  };
-
-  // Camera push-in (0 -> 4s)
-  const pushFactor = Math.min(progress / 0.3, 1);
-  const camZ = pushFactor * 55;
-  const isBlurTransition = progress > 0.27 && progress < 0.33;
+  const marbleMat = (
+    <meshStandardMaterial color="#f3eadc" roughness={0.28} metalness={0.08} />
+  );
+  const goldMat = (
+    <meshStandardMaterial color="#d4af7a" roughness={0.25} metalness={0.85} />
+  );
 
   return (
-    <section className="w-full bg-[#1a1412] text-[#f7f1e7] border-b border-white/15">
+    <group ref={groupRef} position={[0, 0, 0]}>
+      {/* Main Carved Mughal Arch */}
+      <mesh geometry={archGeometry} position={[0, 0, -0.22]} castShadow receiveShadow>
+        {marbleMat}
+      </mesh>
+
+      {/* Left & Right Fluted Marble Pillars */}
+      {[-1.95, 1.95].map((x) => (
+        <group key={x} position={[x, -0.4, 0.12]}>
+          <mesh position={[0, -2.55, 0]}>
+            <boxGeometry args={[0.62, 0.35, 0.62]} />
+            {goldMat}
+          </mesh>
+          <mesh position={[0, 0, 0]}>
+            <cylinderGeometry args={[0.2, 0.24, 4.8, 16]} />
+            {marbleMat}
+          </mesh>
+          <mesh position={[0, 2.45, 0]}>
+            <cylinderGeometry args={[0.3, 0.2, 0.32, 16]} />
+            {goldMat}
+          </mesh>
+        </group>
+      ))}
+
+      {/* 2-Tier Crystal Chandelier at Top Center */}
+      <group position={[0, 2.15, 0.15]}>
+        <mesh position={[0, 0.45, 0]}>
+          <cylinderGeometry args={[0.02, 0.02, 0.9, 8]} />
+          {goldMat}
+        </mesh>
+        <mesh position={[0, 0, 0]}>
+          <torusGeometry args={[0.34, 0.025, 12, 32]} />
+          {goldMat}
+        </mesh>
+        <mesh position={[0, -0.24, 0]}>
+          <torusGeometry args={[0.2, 0.02, 12, 24]} />
+          {goldMat}
+        </mesh>
+        <pointLight color="#ffd580" intensity={3.5} distance={7} />
+        <mesh position={[0, -0.1, 0]}>
+          <octahedronGeometry args={[0.14, 0]} />
+          <meshStandardMaterial
+            color="#fff6e0"
+            emissive="#ffd580"
+            emissiveIntensity={1.6}
+            roughness={0.1}
+          />
+        </mesh>
+      </group>
+
+      {/* Hanging Warm-Lit Brass Lanterns */}
+      {[
+        [-1.15, 1.35],
+        [1.15, 1.35],
+        [-1.5, 0.65],
+        [1.5, 0.65],
+      ].map(([lx, ly], i) => (
+        <group key={i} position={[lx, ly, 0.1]}>
+          <mesh position={[0, 0.22, 0]}>
+            <cylinderGeometry args={[0.01, 0.01, 0.45, 6]} />
+            {goldMat}
+          </mesh>
+          <mesh>
+            <cylinderGeometry args={[0.08, 0.06, 0.22, 8]} />
+            <meshStandardMaterial
+              color="#ffb347"
+              emissive="#ff9933"
+              emissiveIntensity={2.2}
+            />
+          </mesh>
+          <pointLight color="#ffb347" intensity={1.2} distance={3} />
+        </group>
+      ))}
+
+      {/* Cascading Blush & Cream Floral Garlands */}
+      {[
+        [-1.65, 2.35],
+        [-1.4, 2.15],
+        [-1.75, 1.9],
+        [1.65, 2.35],
+        [1.4, 2.15],
+        [1.75, 1.9],
+      ].map(([fx, fy], i) => (
+        <mesh key={i} position={[fx, fy, 0.25]}>
+          <sphereGeometry args={[0.22, 14, 14]} />
+          <meshStandardMaterial
+            color={i % 2 === 0 ? "#e8b4bc" : "#f7e6e8"}
+            roughness={0.7}
+          />
+        </mesh>
+      ))}
+
+      {/* Marble Terrace Steps */}
+      <mesh position={[0, -3.15, 0.2]} receiveShadow>
+        <boxGeometry args={[5.2, 0.3, 1.4]} />
+        {marbleMat}
+      </mesh>
+      <mesh position={[0, -3.45, 0.45]} receiveShadow>
+        <boxGeometry args={[5.6, 0.3, 1.8]} />
+        <meshStandardMaterial color="#dfd3c3" roughness={0.35} />
+      </mesh>
+    </group>
+  );
+}
+
+export default function MughalWedding3D() {
+  return (
+    <section className="w-full bg-[#120e0c] text-[#f7f1e7] border-b border-white/15">
       <SectionHeader
         number="03"
-        title="MUGHAL ROYAL 3D INVITE"
-        description="4-layer 3D Z-depth cutouts with 13.17s camera push-in, soft-focus transition & sequential invite"
+        title="STEP 1 — 3D MUGHAL OPENING GATEWAY"
+        description="Real WebGL Three.js 3D gateway: carved cusped arch, fluted pillars, chandelier, lanterns & florals (drag to orbit)"
         dark
       />
 
-      <div className="py-12 px-4 flex flex-col items-center justify-center relative">
-        {/* Controls */}
-        <div className="mb-6 flex flex-wrap items-center justify-center gap-2 z-30">
-          {(
-            [
-              { id: "intro", label: "01 Push-In", p: 0.15 },
-              { id: "screen1", label: "02 Couple", p: 0.5 },
-              { id: "screen2", label: "03 Date & Venue", p: 0.85 },
-              { id: "embed", label: "Original Pin", p: 1 },
-            ] as const
-          ).map((b) => (
-            <button
-              key={b.id}
-              type="button"
-              onClick={() => {
-                setAutoPlay(false);
-                setProgress(b.p);
-                setBeat(b.id);
-              }}
-              className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
-                beat === b.id
-                  ? "bg-[#d4af7a] text-[#1a1412] border-[#d4af7a]"
-                  : "bg-black/40 text-[#f7f1e7]/80 border-white/20 hover:border-white/50"
-              }`}
-            >
-              {b.label}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={handleReplay}
-            className="px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 hover:bg-white/20 text-[#f7f1e7] cursor-pointer"
-          >
-            Replay 13.17s ↺
-          </button>
-        </div>
-
-        {beat === "embed" ? (
-          <div className="w-full max-w-[600px] rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.85)] border border-[#d4af7a]/30 bg-white">
-            <iframe
-              src="https://assets.pinterest.com/ext/embed.html?id=941111653407531531"
-              height="1167"
-              width="600"
-              frameBorder="0"
-              scrolling="no"
-              className="w-full"
-              title="Pinterest Wedding Invite"
+      <div className="py-10 px-4 flex flex-col items-center justify-center">
+        <div className="w-full max-w-[440px] aspect-[9/16] rounded-3xl overflow-hidden border border-[#d4af7a]/35 shadow-[0_30px_80px_rgba(0,0,0,0.85)] bg-gradient-to-b from-[#2b1f24] via-[#1a1412] to-[#0d0a09]">
+          <Canvas camera={{ position: [0, 0.1, 7.2], fov: 45 }} shadows>
+            <ambientLight intensity={0.45} color="#ffe8cc" />
+            <directionalLight
+              position={[3, 5, 6]}
+              intensity={1.6}
+              color="#ffd2a6"
+              castShadow
             />
-          </div>
-        ) : (
-          /* 9:16 4-Layer 3D Stage */
-          <div
-            onMouseMove={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              const x = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
-              const y = ((e.clientY - rect.top) / rect.height - 0.5) * -16;
-              setTilt({ x, y });
-            }}
-            onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-            style={{ perspective: "950px" }}
-            className="relative w-full max-w-[400px] aspect-[9/16] rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.85)] border border-[#d4af7a]/30 bg-[#1a1412]"
-          >
-            <div
-              style={{
-                transform: `rotateX(${tilt.y}deg) rotateY(${tilt.x}deg) translateZ(${camZ}px)`,
-                transformStyle: "preserve-3d",
-                filter: isBlurTransition ? "blur(3px)" : "blur(0px)",
-                transition: "filter 0.4s ease",
-              }}
-              className="relative w-full h-full"
-            >
-              {/* LAYER 0 (Deep Background, translateZ -70px): Sunset Sky & Palace */}
-              <div
-                style={{ transform: "translateZ(-70px) scale(1.12)" }}
-                className="absolute inset-0 pointer-events-none"
-              >
-                <img
-                  src="/img/mughal-scene.jpg"
-                  alt="Sunset Palace Background"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <directionalLight position={[-4, 2, -4]} intensity={0.8} color="#e8a89a" />
 
-              {/* LAYER 1 (Midground, translateZ -15px): Couple & Terrace */}
-              <div
-                style={{
-                  transform: "translateZ(-15px) scale(1.03)",
-                  clipPath: "inset(58% 18% 0% 18%)",
-                }}
-                className="absolute inset-0 pointer-events-none"
-              >
-                <img
-                  src="/img/mughal-scene.jpg"
-                  alt="Seated Bride and Groom"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <MughalArchway />
 
-              {/* LAYER 2 (Typography, translateZ 25px): Sequential Invite */}
-              <div
-                style={{ transform: "translateZ(25px)" }}
-                className="absolute inset-x-10 top-[20%] bottom-[40%] flex flex-col items-center justify-center text-center text-[#3d291a] z-20 pointer-events-none drop-shadow-[0_1px_6px_rgba(255,244,230,0.8)]"
-              >
-                {/* Screen 1 */}
-                <div
-                  className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 ${
-                    beat === "screen1"
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 translate-y-3"
-                  }`}
-                >
-                  <span className="text-base text-[#6b492e] mb-1">
-                    {inviteData.screen1.bismillah}
-                  </span>
-                  <p className="text-[8px] tracking-[0.2em] uppercase font-semibold">
-                    {inviteData.screen1.intro}
-                  </p>
-                  <h3 className="mt-1.5 font-serif italic text-3xl text-[#4f321e]">
-                    {inviteData.screen1.ceremony}
-                  </h3>
-                  <p className="mt-1 text-[7px] tracking-[0.18em] uppercase">
-                    {inviteData.screen1.daughterLabel}
-                  </p>
-                  <p className="mt-2 font-serif text-lg font-bold tracking-wider">
-                    {inviteData.screen1.bride}
-                  </p>
-                  <p className="text-[7px] tracking-[0.14em] uppercase opacity-85">
-                    {inviteData.screen1.brideParents}
-                  </p>
-                  <p className="mt-2 font-serif text-lg font-bold tracking-wider">
-                    {inviteData.screen1.groom}
-                  </p>
-                  <p className="text-[7px] tracking-[0.14em] uppercase opacity-85">
-                    {inviteData.screen1.groomParents}
-                  </p>
-                </div>
-
-                {/* Screen 2 */}
-                <div
-                  className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 ${
-                    beat === "screen2"
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 translate-y-3"
-                  }`}
-                >
-                  <p className="text-[10px] tracking-[0.24em] uppercase font-semibold">
-                    {inviteData.screen2.day}
-                  </p>
-                  <p className="text-xs font-serif mt-0.5">
-                    {inviteData.screen2.year}
-                  </p>
-                  <p className="text-5xl font-serif font-bold leading-none my-1 text-[#4f321e]">
-                    {inviteData.screen2.date}
-                  </p>
-                  <p className="text-xs tracking-[0.22em] uppercase font-semibold">
-                    {inviteData.screen2.month}
-                  </p>
-                  <p className="mt-2 text-sm font-serif font-semibold">
-                    {inviteData.screen2.time}
-                  </p>
-                  <p className="mt-3 text-[8px] tracking-[0.2em] uppercase opacity-85">
-                    {inviteData.screen2.venueLabel}
-                  </p>
-                  <p className="mt-0.5 text-[10px] font-serif font-bold tracking-wider">
-                    {inviteData.screen2.venue}
-                  </p>
-                </div>
-              </div>
-
-              {/* LAYER 3 (Foreground, translateZ 65px): Mughal Arch, Pillars & Florals */}
-              <div
-                style={{
-                  transform: "translateZ(65px) scale(0.95)",
-                  maskImage:
-                    "radial-gradient(ellipse 42% 48% at 50% 48%, transparent 72%, black 100%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse 42% 48% at 50% 48%, transparent 72%, black 100%)",
-                }}
-                className="absolute inset-0 pointer-events-none z-30"
-              >
-                <img
-                  src="/img/mughal-scene.jpg"
-                  alt="Foreground Mughal Arch"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        )}
+            <Sparkles
+              count={55}
+              scale={[5, 6, 3]}
+              size={2.2}
+              speed={0.35}
+              color="#ffd580"
+            />
+            <OrbitControls
+              enableZoom={true}
+              enablePan={false}
+              minDistance={4.5}
+              maxDistance={10}
+              maxPolarAngle={Math.PI / 1.8}
+              minPolarAngle={Math.PI / 2.6}
+            />
+          </Canvas>
+        </div>
+        <p className="mt-4 text-xs text-[#d4af7a]/80 tracking-wider uppercase">
+          Drag to rotate 3D Gateway · Scroll to zoom
+        </p>
       </div>
     </section>
   );
