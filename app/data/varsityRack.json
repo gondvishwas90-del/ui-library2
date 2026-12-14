@@ -1,0 +1,95 @@
+{
+  "brand": "LTRMN",
+  "title": "Varsity '26 · 7 jackets",
+  "ticker": "New season • Varsity club • Lettered for life • Hand-sewn chenille • Seven jackets, one rail •",
+  "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+  "jackets": [
+    {
+      "id": "patch",
+      "name": "All Star Patchwork Varsity",
+      "price": 349,
+      "letter": "26",
+      "backText": "ALL STAR",
+      "cropped": false,
+      "colours": [
+        { "id": "cream", "label": "Cream / Brown", "body": "#ece2cc", "sleeve": "#4a2a1a", "rib": "#4a2a1a", "patchText": "#4a2a1a", "tagBg": "#ece2cc", "tagText": "#4a2a1a", "soldOut": [] },
+        { "id": "heather", "label": "Heather / Black", "body": "#9c9da0", "sleeve": "#141416", "rib": "#141416", "patchText": "#141416", "tagBg": "#9c9da0", "tagText": "#111111", "soldOut": ["M"] }
+      ]
+    },
+    {
+      "id": "classic",
+      "name": "Classic Letterman",
+      "price": 289,
+      "letter": "L",
+      "backText": "LTRMN",
+      "cropped": false,
+      "colours": [
+        { "id": "black", "label": "Black / Cream", "body": "#18181a", "sleeve": "#f3e9d2", "rib": "#f3e9d2", "patchText": "#f3e9d2", "tagBg": "#18181a", "tagText": "#f3e9d2", "soldOut": ["XXL"] },
+        { "id": "navy", "label": "Navy / Cream", "body": "#1b2a4c", "sleeve": "#f3e9d2", "rib": "#f3e9d2", "patchText": "#f3e9d2", "tagBg": "#1b2a4c", "tagText": "#f3e9d2", "soldOut": [] },
+        { "id": "burgundy", "label": "Burgundy / Cream", "body": "#611b2b", "sleeve": "#f3e9d2", "rib": "#f3e9d2", "patchText": "#f3e9d2", "tagBg": "#611b2b", "tagText": "#f3e9d2", "soldOut": [] }
+      ]
+    },
+    {
+      "id": "satin",
+      "name": "Satin Bolt Bomber",
+      "price": 229,
+      "letter": "⚡",
+      "backText": "LTRMN",
+      "cropped": false,
+      "colours": [
+        { "id": "cherry", "label": "Cherry", "body": "#b3121f", "sleeve": "#b3121f", "rib": "#ffffff", "patchText": "#ffffff", "tagBg": "#b3121f", "tagText": "#ffffff", "soldOut": [] },
+        { "id": "onyx", "label": "Onyx", "body": "#141414", "sleeve": "#141414", "rib": "#ffffff", "patchText": "#ffffff", "tagBg": "#141414", "tagText": "#ffffff", "soldOut": [] },
+        { "id": "gold", "label": "Gold", "body": "#d9a414", "sleeve": "#d9a414", "rib": "#111111", "patchText": "#111111", "tagBg": "#d9a414", "tagText": "#111111", "soldOut": ["XL"] }
+      ]
+    },
+    {
+      "id": "cord",
+      "name": "Corduroy Club Varsity",
+      "price": 259,
+      "letter": "07",
+      "backText": "VARSITY CLUB",
+      "cropped": false,
+      "colours": [
+        { "id": "camel", "label": "Camel / Brown", "body": "#b37b45", "sleeve": "#2b1a0e", "rib": "#f3e9d2", "patchText": "#f3e9d2", "tagBg": "#b37b45", "tagText": "#2b1a0e", "soldOut": [] },
+        { "id": "olive", "label": "Olive / Black", "body": "#4f5a2a", "sleeve": "#18181a", "rib": "#f3e9d2", "patchText": "#f3e9d2", "tagBg": "#4f5a2a", "tagText": "#f3e9d2", "soldOut": ["XS", "XXL"] }
+      ]
+    },
+    {
+      "id": "script",
+      "name": "Lettered Script Varsity",
+      "price": 319,
+      "letter": "Lettered",
+      "backText": "19",
+      "cropped": false,
+      "colours": [
+        { "id": "forest", "label": "Forest / Cream", "body": "#1d4a33", "sleeve": "#f3e9d2", "rib": "#f3e9d2", "patchText": "#f3e9d2", "tagBg": "#1d4a33", "tagText": "#f3e9d2", "soldOut": [] },
+        { "id": "black", "label": "Black / White", "body": "#141414", "sleeve": "#ffffff", "rib": "#ffffff", "patchText": "#ffffff", "tagBg": "#141414", "tagText": "#ffffff", "soldOut": [] },
+        { "id": "royal", "label": "Royal / White", "body": "#1e47b8", "sleeve": "#ffffff", "rib": "#ffffff", "patchText": "#ffffff", "tagBg": "#1e47b8", "tagText": "#ffffff", "soldOut": ["XS"] }
+      ]
+    },
+    {
+      "id": "leather",
+      "name": "Leather Letterman",
+      "price": 499,
+      "letter": "L",
+      "backText": "LTRMN",
+      "cropped": false,
+      "colours": [
+        { "id": "black", "label": "Black", "body": "#151515", "sleeve": "#151515", "rib": "#ffffff", "patchText": "#ffffff", "tagBg": "#151515", "tagText": "#ffffff", "soldOut": [] },
+        { "id": "cognac", "label": "Cognac", "body": "#8f4a1f", "sleeve": "#8f4a1f", "rib": "#f3e9d2", "patchText": "#f3e9d2", "tagBg": "#8f4a1f", "tagText": "#f3e9d2", "soldOut": ["XS"] }
+      ]
+    },
+    {
+      "id": "crop",
+      "name": "Cropped Sweetheart Varsity",
+      "price": 239,
+      "letter": "♥",
+      "backText": "Sweetheart",
+      "cropped": true,
+      "colours": [
+        { "id": "pink", "label": "Pink / White", "body": "#f1b6c6", "sleeve": "#ffffff", "rib": "#ffffff", "patchText": "#ffffff", "tagBg": "#f1b6c6", "tagText": "#5a2034", "soldOut": [] },
+        { "id": "sky", "label": "Sky / White", "body": "#a8cbec", "sleeve": "#ffffff", "rib": "#ffffff", "patchText": "#ffffff", "tagBg": "#a8cbec", "tagText": "#15324f", "soldOut": ["XXL"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "brand": "NIRA",
+  "assetsBase": "https://thinkingods.com/demos/nira-oil/assets/",
+  "tokens": {
+    "cream": "#efece6",
+    "ink": "#25231f",
+    "mute": "#7d776d",
+    "leaf": "#1f3a2b",
+    "brass": "#b89a63",
+    "night": "#0d0c0a",
+    "curtain": "#070707",
+    "darkText": "#f4efe6",
+    "darkEyebrow": "#cdbf9f"
+  },
+  "nav": ["Home", "Products", "About", "Reviews", "Contact"],
+  "ingredients": [
+    { "name": "Bhringraj", "line": "Feeds the roots", "img": "ing-bhringraj.png", "x": 31, "y": 31 },
+    { "name": "Amla", "line": "Strength per strand", "img": "ing-amla.png", "x": 50, "y": 17 },
+    { "name": "Hibiscus", "line": "Natural shine", "img": "ing-hibiscus.png", "x": 69, "y": 31 },
+    { "name": "Coconut", "line": "Locks in moisture", "img": "ing-coconut.png", "x": 28, "y": 64 },
+    { "name": "Curry leaf", "line": "Calms the scalp", "img": "ing-curry-leaf.png", "x": 72, "y": 64 }
+  ],
+  "reviews": [
+    {
+      "initial": "A",
+      "color": "#8a6f4e",
+      "title": "Softer in two weeks",
+      "author": "Ananya R.",
+      "line": "I use it every Sunday night. My hair feels softer and tangles less."
+    },
+    {
+      "initial": "K",
+      "color": "#3f5a46",
+      "title": "Smells like home",
+      "author": "Kavya M.",
+      "line": "It smells like my grandmother's oil, without the heaviness."
+    },
+    {
+      "initial": "R",
+      "color": "#9b5a4a",
+      "title": "Washes out clean",
+      "author": "Riya S.",
+      "line": "Light enough that one shampoo takes it out."
+    }
+  ],
+  "finalScene": {
+    "eyebrow": "Cold-pressed in Kerala",
+    "headingLine1": "Grown slow.",
+    "headingLine2": "Pressed by hand.",
+    "cta": "Shop NIRA · ₹1,450"
+  },
+  "footer": {
+    "left": "Bhringraj Hair Oil · 100 ml",
+    "rightLight": "Scroll",
+    "rightDark": "Free shipping over ₹999"
+  },
+  "keyframes": {
+    "hero": { "x": 0.495, "y": 0.795, "h": 0.47 },
+    "ingredients": { "x": 0.5, "y": 1.13, "h": 0.88 },
+    "hand": { "x": 0.5003, "y": 0.7463, "h": 0.40 },
+    "pedestal": { "x": 0.5, "y": 0.823, "h": 0.44 }
+  }
+}
