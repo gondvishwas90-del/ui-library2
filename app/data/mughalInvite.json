@@ -1,0 +1,33 @@
+{
+  "title": "MUGHAL ROYAL INVITE",
+  "durationSeconds": 13.17,
+  "palette": {
+    "champagneGold": "#d4af7a",
+    "ivoryMarble": "#f7f1e7",
+    "blushRose": "#e8b4bc",
+    "lanternGlow": "#ffb347",
+    "sunsetTop": "#f5c7a9",
+    "sunsetMid": "#e8a89a",
+    "sunsetLow": "#c89cb2",
+    "bronzeInk": "#4a3425"
+  },
+  "screen1": {
+    "bismillah": "﷽",
+    "intro": "WE REQUEST THE HONOUR OF YOUR PRESENCE AT THE",
+    "ceremony": "Wedding Ceremony",
+    "daughterLabel": "OF THEIR BELOVED DAUGHTER",
+    "bride": "SHANAYA ARSHAD",
+    "brideParents": "DAUGHTER OF MR. & MRS. MALIK ARSHAD NASEEM",
+    "groom": "FARAN SUHAIL",
+    "groomParents": "SON OF MR. & MRS. MALIK SUHAIL YAWAR"
+  },
+  "screen2": {
+    "day": "WEDNESDAY",
+    "year": "2027",
+    "date": "27",
+    "month": "JANUARY",
+    "time": "6:30 PM",
+    "venueLabel": "VENUE:",
+    "venue": "AL ZAHIYA WEDDING HALL DUBAI"
+  }
+}

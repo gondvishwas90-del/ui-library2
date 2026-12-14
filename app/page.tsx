@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Navbar, { Category } from "./components/Navbar";
 import NiraHero from "./components/NiraHero";
 import KingfisherHero from "./components/KingfisherHero";
+import MughalWedding3D from "./components/MughalWedding3D";
 import SectionHeader from "./components/SectionHeader";
 
 export default function Home() {
@@ -20,6 +21,7 @@ export default function Home() {
           <>
             <NiraHero />
             <KingfisherHero />
+            <MughalWedding3D />
           </>
         ) : (
           <section className="w-full bg-white text-black border-b border-gray-200">
