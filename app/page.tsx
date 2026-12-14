@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Navbar, { Category } from "./components/Navbar";
 import NiraHero from "./components/NiraHero";
+import KingfisherHero from "./components/KingfisherHero";
 import SectionHeader from "./components/SectionHeader";
 
 export default function Home() {
@@ -16,7 +17,10 @@ export default function Home() {
       />
       <main className="w-full max-w-[1920px] mx-auto pb-32">
         {activeCategory === "HOME" ? (
-          <NiraHero />
+          <>
+            <NiraHero />
+            <KingfisherHero />
+          </>
         ) : (
           <section className="w-full bg-white text-black border-b border-gray-200">
             <SectionHeader

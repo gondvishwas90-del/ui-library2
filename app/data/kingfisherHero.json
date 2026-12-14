@@ -1,0 +1,87 @@
+{
+  "brand": "KINGFISHER",
+  "videoUrl": "https://thinkingods.com/demos/kingfisher-hero/hero.mp4",
+  "revealAt": 4.3,
+  "tokens": {
+    "bg": "#B6C3B0",
+    "paper": "#E3E8DE",
+    "ink": "#10201F",
+    "ink2": "#2E3D3A",
+    "ink3": "#4E5E58",
+    "ghost": "#ADBAA7",
+    "orange": "#E8732A",
+    "orange2": "#F3A15E",
+    "teal": "#0E7C86",
+    "panel": "#0F1D1C",
+    "panel2": "#172A28"
+  },
+  "nav": ["LIBRARY", "TEMPLATES", "PROMPTS", "PRICING"],
+  "hero": {
+    "eyebrow": "CINEMATIC PROMPT LIBRARY",
+    "headlineStart": "Websites that land with ",
+    "headlineItalic": "precision",
+    "lede": "Production-ready prompts engineered for editorial motion, typographic restraint, and single-file clarity.",
+    "ctaPrimary": "Get access",
+    "ctaSecondary": "Watch a build ↗"
+  },
+  "cards": [
+    {
+      "header": "PROMPTS / 01",
+      "stat": "Copy · Paste",
+      "caption": "Head detail · 0.555, 0.335",
+      "crop": { "x": 0.555, "y": 0.335, "size": 0.22 }
+    },
+    {
+      "header": "MOTION / 02",
+      "stat": "60fps",
+      "caption": "Wing sweep · 0.43, 0.60",
+      "crop": { "x": 0.43, "y": 0.6, "size": 0.24 }
+    }
+  ],
+  "strip": {
+    "species": "SPECIES 01",
+    "latin": "Alcedo atthis",
+    "location": "DELHI NCR · 28.61° N"
+  },
+  "fieldNotes": {
+    "kicker": "FIELD NOTES — WHY A KINGFISHER",
+    "heading": "It waits, reads the water, then lands in one clean motion",
+    "paragraph": "Every prompt in the library follows the same discipline: zero visual noise, exact timing, and an unmistakable point of arrival.",
+    "notes": [
+      {
+        "id": "01",
+        "topic": "AERODYNAMICS",
+        "title": "The beak that reshaped the Shinkansen",
+        "body": "Eiji Nakatsu modeled the bullet train nose after the kingfisher's wedge-shaped beak to eliminate sonic booms at tunnel exits.",
+        "dark": true
+      },
+      {
+        "id": "02",
+        "topic": "STRUCTURAL COLOUR",
+        "title": "Zero pigment, pure optics",
+        "body": "Its electric blue comes from microscopic feather nanostructures scattering light, not dye.",
+        "dark": false
+      },
+      {
+        "id": "03",
+        "topic": "CLARITY",
+        "title": "Nictitating membrane",
+        "body": "A translucent third eyelid snaps shut on impact, keeping focus razor-sharp underwater.",
+        "dark": false
+      },
+      {
+        "id": "04",
+        "topic": "TIMING",
+        "title": "Waiting still before the strike",
+        "body": "90% of the hunt is stillness on the perch. Motion only happens when the target is locked.",
+        "dark": false
+      }
+    ],
+    "stats": [
+      { "label": "LENGTH", "value": "16 cm" },
+      { "label": "WEIGHT", "value": "~40 g" },
+      { "label": "COLOUR", "value": "Zero" },
+      { "label": "STRIKE", "value": "One dive" }
+    ]
+  }
+}
