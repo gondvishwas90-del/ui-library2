@@ -48,26 +48,37 @@ function JacketSVG({
   view: "front" | "back" | "side";
 }) {
   const height = jacket.cropped ? 235 : 270;
+  const uid = `${jacket.id}-${colour.id}-${view}`;
 
   if (view === "side") {
     return (
       <svg
         viewBox="0 0 80 300"
-        className="w-full h-full drop-shadow-[0_38px_26px_rgba(0,0,0,0.55)] drop-shadow-[0_4px_4px_rgba(0,0,0,0.3)]"
+        className="w-full h-full drop-shadow-[0_38px_26px_rgba(0,0,0,0.65)] drop-shadow-[0_4px_6px_rgba(0,0,0,0.4)]"
       >
+        <defs>
+          <linearGradient id={`side-body-${uid}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor={colour.body} stopOpacity="0.85" />
+            <stop offset="45%" stopColor={colour.body} />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.65" />
+          </linearGradient>
+          <linearGradient id={`side-slv-${uid}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
+            <stop offset="35%" stopColor={colour.sleeve} />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.55" />
+          </linearGradient>
+        </defs>
         <path
           d="M40 2 C46 2 46 14 40 16 L40 26"
           fill="none"
-          stroke="#c8ccd1"
+          stroke="#d8dde2"
           strokeWidth="2.5"
           strokeLinecap="round"
         />
-        <rect x="37" y="25" width="6" height="16" rx="2" fill="#3a2314" />
+        <rect x="37" y="25" width="6" height="16" rx="2" fill="#4b2c17" />
         <path
           d={`M28 40 L52 40 L58 ${height} L22 ${height} Z`}
-          fill={colour.body}
-          stroke="rgba(255,255,255,0.12)"
-          strokeWidth="1"
+          fill={`url(#side-body-${uid})`}
         />
         <rect
           x="26"
@@ -75,8 +86,7 @@ function JacketSVG({
           width="28"
           height={height - 56}
           rx="10"
-          fill={colour.sleeve}
-          opacity="0.92"
+          fill={`url(#side-slv-${uid})`}
         />
         <rect x="22" y={height - 14} width="36" height="14" rx="2" fill={colour.rib} />
       </svg>
@@ -86,69 +96,156 @@ function JacketSVG({
   return (
     <svg
       viewBox="0 0 220 300"
-      className="w-full h-full drop-shadow-[0_38px_26px_rgba(0,0,0,0.55)] drop-shadow-[0_4px_4px_rgba(0,0,0,0.3)]"
+      className="w-full h-full drop-shadow-[0_38px_26px_rgba(0,0,0,0.65)] drop-shadow-[0_4px_6px_rgba(0,0,0,0.4)]"
     >
+      <defs>
+        {/* 3D Torso Cylindrical Shading */}
+        <linearGradient id={`body-${uid}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+          <stop offset="18%" stopColor={colour.body} />
+          <stop offset="48%" stopColor={colour.body} />
+          <stop offset="82%" stopColor={colour.body} />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.45" />
+        </linearGradient>
+        {/* Specular Chest Sheen */}
+        <radialGradient id={`sheen-${uid}`} cx="45%" cy="32%" r="55%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.18" />
+          <stop offset="60%" stopColor="#ffffff" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.28" />
+        </radialGradient>
+        {/* 3D Sleeve Shading */}
+        <linearGradient id={`slv-l-${uid}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.35" />
+          <stop offset="40%" stopColor={colour.sleeve} />
+          <stop offset="70%" stopColor="#ffffff" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.4" />
+        </linearGradient>
+        <linearGradient id={`slv-r-${uid}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.4" />
+          <stop offset="30%" stopColor="#ffffff" stopOpacity="0.22" />
+          <stop offset="60%" stopColor={colour.sleeve} />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.35" />
+        </linearGradient>
+        {/* Walnut Hanger */}
+        <linearGradient id={`wood-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#6e4223" />
+          <stop offset="50%" stopColor="#4b2c17" />
+          <stop offset="100%" stopColor="#2a160a" />
+        </linearGradient>
+      </defs>
+
+      {/* Chrome Hook */}
       <path
         d="M110 2 C119 2 119 16 110 19 L110 28"
         fill="none"
-        stroke="#d4d8dd"
+        stroke="#e2e6eb"
         strokeWidth="3"
         strokeLinecap="round"
       />
+      {/* 3D Wooden Hanger */}
       <path
         d="M68 48 L110 28 L152 48"
         fill="none"
-        stroke="#4b2c17"
-        strokeWidth="7"
+        stroke={`url(#wood-${uid})`}
+        strokeWidth="8"
         strokeLinecap="round"
       />
+
+      {/* Left & Right 3D Sleeves */}
       <path
-        d={`M54 52 L20 120 L28 ${height - 10} L48 ${height - 10} L58 130 Z`}
+        d={`M54 52 C34 72 20 118 28 ${height - 10} L48 ${height - 10} C46 150 52 135 58 130 Z`}
         fill={colour.sleeve}
       />
       <path
-        d={`M166 52 L200 120 L192 ${height - 10} L172 ${height - 10} L162 130 Z`}
+        d={`M54 52 C34 72 20 118 28 ${height - 10} L48 ${height - 10} C46 150 52 135 58 130 Z`}
+        fill={`url(#slv-l-${uid})`}
+      />
+      <path
+        d={`M166 52 C186 72 200 118 192 ${height - 10} L172 ${height - 10} C174 150 168 135 162 130 Z`}
         fill={colour.sleeve}
       />
-      <rect x="26" y={height - 22} width="24" height="12" rx="2" fill={colour.rib} />
-      <rect x="170" y={height - 22} width="24" height="12" rx="2" fill={colour.rib} />
-      <path d={`M54 50 L166 50 L162 ${height} L58 ${height} Z`} fill={colour.body} />
       <path
-        d="M84 46 Q110 64 136 46"
+        d={`M166 52 C186 72 200 118 192 ${height - 10} L172 ${height - 10} C174 150 168 135 162 130 Z`}
+        fill={`url(#slv-r-${uid})`}
+      />
+
+      {/* Sleeve Creases */}
+      <path d="M32 130 Q40 135 46 128" fill="none" stroke="rgba(0,0,0,0.28)" strokeWidth="1.5" />
+      <path d="M30 165 Q39 170 47 163" fill="none" stroke="rgba(0,0,0,0.25)" strokeWidth="1.5" />
+      <path d="M188 130 Q180 135 174 128" fill="none" stroke="rgba(0,0,0,0.28)" strokeWidth="1.5" />
+      <path d="M190 165 Q181 170 173 163" fill="none" stroke="rgba(0,0,0,0.25)" strokeWidth="1.5" />
+
+      {/* Cuffs */}
+      <rect x="26" y={height - 22} width="24" height="13" rx="2" fill={colour.rib} />
+      <line x1="26" y1={height - 15.5} x2="50" y2={height - 15.5} stroke={colour.body} strokeWidth="2" />
+      <rect x="170" y={height - 22} width="24" height="13" rx="2" fill={colour.rib} />
+      <line x1="170" y1={height - 15.5} x2="194" y2={height - 15.5} stroke={colour.body} strokeWidth="2" />
+
+      {/* 3D Torso Body */}
+      <path
+        d={`M54 50 Q110 44 166 50 L162 ${height} Q110 ${height + 4} 58 ${height} Z`}
+        fill={colour.body}
+      />
+      <path
+        d={`M54 50 Q110 44 166 50 L162 ${height} Q110 ${height + 4} 58 ${height} Z`}
+        fill={`url(#body-${uid})`}
+      />
+      <path
+        d={`M54 50 Q110 44 166 50 L162 ${height} Q110 ${height + 4} 58 ${height} Z`}
+        fill={`url(#sheen-${uid})`}
+      />
+
+      {/* Rib-Knit Collar */}
+      <path
+        d="M82 47 Q110 66 138 47"
         fill="none"
         stroke={colour.rib}
-        strokeWidth="9"
+        strokeWidth="10"
         strokeLinecap="round"
       />
-      <rect x="58" y={height - 16} width="104" height="16" rx="2" fill={colour.rib} />
-      <line
-        x1="58"
-        y1={height - 8}
-        x2="162"
-        y2={height - 8}
+      <path
+        d="M84 47 Q110 64 136 47"
+        fill="none"
         stroke={colour.body}
         strokeWidth="2.5"
+        strokeLinecap="round"
       />
+
+      {/* Rib-Knit Waistband */}
+      <rect x="58" y={height - 16} width="104" height="16" rx="2" fill={colour.rib} />
+      <line x1="58" y1={height - 8} x2="162" y2={height - 8} stroke={colour.body} strokeWidth="2.5" />
 
       {view === "front" ? (
         <>
-          <line
-            x1="110"
-            y1="56"
-            x2="110"
-            y2={height - 16}
-            stroke="rgba(255,255,255,0.18)"
-            strokeWidth="1.5"
-          />
+          {/* Center Placket & 3D Snaps */}
+          <line x1="110" y1="56" x2="110" y2={height - 16} stroke="rgba(0,0,0,0.35)" strokeWidth="2" />
           {[76, 106, 136, 166, 196].map((y) => (
-            <circle key={y} cx="110" cy={y} r="3" fill={colour.rib} />
+            <g key={y}>
+              <circle cx="110" cy={y} r="3.5" fill={colour.rib} stroke="rgba(0,0,0,0.4)" strokeWidth="0.8" />
+              <circle cx="109" cy={y - 1} r="1" fill="#ffffff" opacity="0.6" />
+            </g>
           ))}
+          {/* Welt Pockets */}
+          <line x1="70" y1={height - 75} x2="82" y2={height - 42} stroke="rgba(0,0,0,0.45)" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="150" y1={height - 75} x2="138" y2={height - 42} stroke="rgba(0,0,0,0.45)" strokeWidth="3.5" strokeLinecap="round" />
+          {/* 3D Chenille Chest Patch */}
+          <text
+            x="137"
+            y="113"
+            textAnchor="middle"
+            fill="rgba(0,0,0,0.45)"
+            fontSize={jacket.letter.length > 2 ? "14" : "31"}
+            fontWeight="900"
+            fontFamily="Georgia, serif"
+          >
+            {jacket.letter}
+          </text>
           <text
             x="136"
             y="112"
             textAnchor="middle"
             fill={colour.patchText}
-            fontSize={jacket.letter.length > 2 ? "14" : "30"}
+            fontSize={jacket.letter.length > 2 ? "14" : "31"}
             fontWeight="900"
             fontFamily="Georgia, serif"
           >
