@@ -2,10 +2,7 @@
 
 import React, { useState } from "react";
 import Navbar, { Category } from "./components/Navbar";
-import VarsityRackHero from "./components/VarsityRackHero";
 import NiraHero from "./components/NiraHero";
-import EditorialSectionsA from "./components/EditorialSectionsA";
-import EditorialSectionsB from "./components/EditorialSectionsB";
 import SectionHeader from "./components/SectionHeader";
 
 export default function Home() {
@@ -19,12 +16,7 @@ export default function Home() {
       />
       <main className="w-full max-w-[1920px] mx-auto pb-32">
         {activeCategory === "HOME" ? (
-          <>
-            <VarsityRackHero />
-            <NiraHero />
-            <EditorialSectionsA />
-            <EditorialSectionsB />
-          </>
+          <NiraHero />
         ) : (
           <section className="w-full bg-white text-black border-b border-gray-200">
             <SectionHeader
