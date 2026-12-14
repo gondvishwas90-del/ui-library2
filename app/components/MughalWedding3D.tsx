@@ -7,9 +7,9 @@ import inviteData from "../data/mughalInvite.json";
 type Beat = "intro" | "screen1" | "screen2" | "embed";
 
 export default function MughalWedding3D() {
-  const [beat, setBeat] = useState<Beat>("screen1");
+  const [beat, setBeat] = useState<Beat>("embed");
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [autoPlay, setAutoPlay] = useState(true);
+  const [autoPlay, setAutoPlay] = useState(false);
 
   useEffect(() => {
     if (!autoPlay) return;
