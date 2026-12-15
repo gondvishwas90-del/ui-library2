@@ -5,6 +5,7 @@ import Navbar, { Category } from "./components/Navbar";
 import MughalWedding3D from "./components/MughalWedding3D";
 import Housewarming3D from "./components/Housewarming3D";
 import PalaceCourtyard3D from "./components/PalaceCourtyard3D";
+import SaveTheDate3D from "./components/SaveTheDate3D";
 import SectionHeader from "./components/SectionHeader";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
             <MughalWedding3D />
             <Housewarming3D />
             <PalaceCourtyard3D />
+            <SaveTheDate3D />
           </>
         ) : (
           <section className="w-full bg-white text-black border-b border-gray-200">
