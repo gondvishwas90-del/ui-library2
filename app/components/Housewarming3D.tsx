@@ -75,16 +75,15 @@ export default function Housewarming3D() {
   }, []);
 
   return (
-    <section className="w-full bg-[#1a1510] text-[#f7f1e7] border-b border-white/15">
+    <section className="w-full bg-[#faf7f2] text-[#1a1412] border-b border-gray-200">
       <SectionHeader
         number="02"
         title="HOUSEWARMING 3D INVITE"
         description=""
-        dark
       />
 
-      <div className="py-8 sm:py-10 px-4 flex flex-col items-center justify-center">
-        <div className="relative w-full max-w-[92vw] sm:max-w-[420px] md:max-w-[460px] lg:max-w-[500px] xl:max-w-[540px] aspect-[9/16] max-h-[82vh] rounded-3xl overflow-hidden border border-[#C8A464]/35 shadow-[0_30px_80px_rgba(0,0,0,0.85)] bg-[#F3EAD3]">
+      <div className="w-full">
+        <div className="relative w-full h-[75vh] sm:h-[85vh] overflow-hidden bg-[#F3EAD3]">
           <Canvas camera={{ position: [0, 0, 7.4], fov: 50 }}>
             <HousewarmingScene3D progress={progress} />
           </Canvas>
