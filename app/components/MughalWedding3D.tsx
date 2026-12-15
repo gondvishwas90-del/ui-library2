@@ -12,27 +12,37 @@ type Beat = "intro" | "screen1" | "screen2";
 function Scene3D({ progress }: { progress: number }) {
   const texture = useLoader(THREE.TextureLoader, "/img/mughal-scene.jpg");
 
-  useFrame(({ camera, pointer }) => {
+  useFrame(({ camera, pointer, clock }) => {
+    const t = clock.getElapsedTime();
     const push = Math.min(progress / 0.3, 1);
-    const targetZ = 7.4 - push * 1.9;
+    const targetZ = 7.4 - push * 1.9 + Math.sin(t * 0.6) * 0.08;
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, pointer.x * 0.25, 0.06);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, pointer.y * 0.18, 0.06);
+    camera.position.x = THREE.MathUtils.lerp(
+      camera.position.x,
+      pointer.x * 0.35 + Math.sin(t * 0.35) * 0.06,
+      0.06
+    );
+    camera.position.y = THREE.MathUtils.lerp(
+      camera.position.y,
+      pointer.y * 0.24 + Math.cos(t * 0.4) * 0.04,
+      0.06
+    );
     camera.lookAt(0, 0, 0);
   });
 
   return (
     <>
-      <ambientLight intensity={1.1} />
+      <ambientLight intensity={0.85} color="#fff0dc" />
+      <pointLight position={[0, 1.5, 3.5]} intensity={2.4} color="#ffd580" distance={10} />
       <mesh position={[0, 0, 0]}>
         <planeGeometry args={[5.2, 9.2]} />
-        <meshBasicMaterial map={texture} />
+        <meshStandardMaterial map={texture} roughness={0.65} metalness={0.08} />
       </mesh>
       <Sparkles
-        count={45}
-        scale={[4.5, 7, 2]}
-        size={2}
-        speed={0.3}
+        count={65}
+        scale={[4.8, 7.5, 2.5]}
+        size={2.4}
+        speed={0.35}
         color="#ffd580"
       />
     </>
@@ -76,9 +86,9 @@ export default function MughalWedding3D() {
   return (
     <section className="w-full bg-[#120e0c] text-[#f7f1e7] border-b border-white/15">
       <SectionHeader
-        number="03"
+        number="01"
         title="MUGHAL ROYAL 3D INVITE"
-        description="WebGL 3D camera push-in with photorealistic Mughal scene, golden particles & sequential invite"
+        description=""
         dark
       />
 
