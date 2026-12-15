@@ -1,0 +1,26 @@
+{
+  "title": "HOUSEWARMING 3D INVITE",
+  "palette": {
+    "parchment": "#F3EAD3",
+    "gold": "#C8A464",
+    "maroon": "#7A2E2E",
+    "emerald": "#3D6B4B",
+    "lotusPink": "#E88CA5",
+    "espresso": "#4A3B2C"
+  },
+  "scene1": {
+    "invocation": "|| Shree Ganeshay Namah ||"
+  },
+  "scene2": {
+    "blessing": "With The Blessings Of Maa Umiya",
+    "intro": "We Request The Pleasure Of Your Presence To Celebrate The",
+    "title": "Housewarming and Satyanarayan Katha"
+  },
+  "scene3": {
+    "join": "Please Join Us",
+    "date": "Sunday | 24th | February 2025",
+    "venueLabel": "AT OUR NEW HOME",
+    "venue": "34 Charles Tompson Boulevard Marsden Park",
+    "time": "5:00 Pm Onwards"
+  }
+}
