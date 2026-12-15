@@ -12,19 +12,19 @@ type PalaceBeat = "scene1" | "scene2" | "scene3";
 function PalaceScene3D({ progress }: { progress: number }) {
   const texture = useLoader(THREE.TextureLoader, "/img/palace-courtyard.jpg");
 
-  useFrame(({ camera, pointer, clock }) => {
+  useFrame(({ camera, clock }) => {
     const t = clock.getElapsedTime();
     const push = Math.min(progress / 0.25, 1);
     const targetZ = 6.2 - push * 1.1 + Math.sin(t * 0.5) * 0.06;
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
     camera.position.x = THREE.MathUtils.lerp(
       camera.position.x,
-      pointer.x * 0.35 + Math.sin(t * 0.35) * 0.05,
+      Math.sin(t * 0.35) * 0.05,
       0.06
     );
     camera.position.y = THREE.MathUtils.lerp(
       camera.position.y,
-      pointer.y * 0.22 + Math.cos(t * 0.4) * 0.04,
+      Math.cos(t * 0.4) * 0.04,
       0.06
     );
     camera.lookAt(0, 0, 0);

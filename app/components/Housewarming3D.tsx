@@ -12,19 +12,19 @@ type SceneBeat = "scene1" | "scene2" | "scene3";
 function HousewarmingScene3D({ progress }: { progress: number }) {
   const texture = useLoader(THREE.TextureLoader, "/img/housewarming-scene.jpg");
 
-  useFrame(({ camera, pointer, clock }) => {
+  useFrame(({ camera, clock }) => {
     const t = clock.getElapsedTime();
     const push = Math.min(progress / 0.25, 1);
     const targetZ = 7.4 - push * 1.8 + Math.sin(t * 0.55) * 0.08;
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
     camera.position.x = THREE.MathUtils.lerp(
       camera.position.x,
-      pointer.x * 0.35 + Math.sin(t * 0.35) * 0.06,
+      Math.sin(t * 0.35) * 0.06,
       0.06
     );
     camera.position.y = THREE.MathUtils.lerp(
       camera.position.y,
-      pointer.y * 0.24 + Math.cos(t * 0.4) * 0.04,
+      Math.cos(t * 0.4) * 0.04,
       0.06
     );
     camera.lookAt(0, 0, 0);
