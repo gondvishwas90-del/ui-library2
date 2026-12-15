@@ -1,0 +1,30 @@
+{
+  "title": "PALACE COURTYARD 3D INVITE",
+  "palette": {
+    "sky": "#DCE6DF",
+    "cream": "#F7F5EE",
+    "gold": "#C5A059",
+    "pond": "#3A9BA5",
+    "lotus": "#E88CA5",
+    "ink": "#2A332D"
+  },
+  "scene1": {
+    "invocation": "|| Om Bhikshu ||",
+    "monogram": "AJ",
+    "couple": "Ashwarya & Jayesh",
+    "hashtag": "#JAshN"
+  },
+  "scene2": {
+    "event": "Mayra",
+    "date": "Saturday | 14th | January",
+    "time": "02:00 pm onwards",
+    "venue": "Pitaliya hall, Pluz resort, Silvasa"
+  },
+  "scene3": {
+    "event": "Pool",
+    "tagline": "Splish Splash!! Get ready for a bash",
+    "date": "Sunday | 15th | January",
+    "time": "07:30 am",
+    "venue": "Pool side, Pluz Resort, Silvasa"
+  }
+}
