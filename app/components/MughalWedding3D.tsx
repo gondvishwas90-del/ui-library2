@@ -15,7 +15,7 @@ function Scene3D({ progress }: { progress: number }) {
   useFrame(({ camera, clock }) => {
     const t = clock.getElapsedTime();
     const push = Math.min(progress / 0.3, 1);
-    const targetZ = 7.4 - push * 1.9 + Math.sin(t * 0.6) * 0.08;
+    const targetZ = 6.2 - push * 1.1 + Math.sin(t * 0.6) * 0.06;
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
     camera.position.x = THREE.MathUtils.lerp(
       camera.position.x,
@@ -35,7 +35,7 @@ function Scene3D({ progress }: { progress: number }) {
       <ambientLight intensity={0.85} color="#fff0dc" />
       <pointLight position={[0, 1.5, 3.5]} intensity={2.4} color="#ffd580" distance={10} />
       <mesh position={[0, 0, 0]}>
-        <planeGeometry args={[5.2, 9.2]} />
+        <planeGeometry args={[13.6, 7.8]} />
         <meshStandardMaterial map={texture} roughness={0.65} metalness={0.08} />
       </mesh>
       <Sparkles
@@ -93,7 +93,7 @@ export default function MughalWedding3D() {
 
       <div className="w-full">
         <div className="relative w-full h-[75vh] sm:h-[85vh] overflow-hidden bg-[#faf7f2]">
-          <Canvas camera={{ position: [0, 0, 7.4], fov: 50 }}>
+          <Canvas camera={{ position: [0, 0, 6.2], fov: 48 }}>
             <Scene3D progress={progress} />
           </Canvas>
 

@@ -15,7 +15,7 @@ function HousewarmingScene3D({ progress }: { progress: number }) {
   useFrame(({ camera, clock }) => {
     const t = clock.getElapsedTime();
     const push = Math.min(progress / 0.25, 1);
-    const targetZ = 7.4 - push * 1.8 + Math.sin(t * 0.55) * 0.08;
+    const targetZ = 6.2 - push * 1.1 + Math.sin(t * 0.55) * 0.06;
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
     camera.position.x = THREE.MathUtils.lerp(
       camera.position.x,
@@ -35,7 +35,7 @@ function HousewarmingScene3D({ progress }: { progress: number }) {
       <ambientLight intensity={0.95} color="#fff6e6" />
       <pointLight position={[0, 1.5, 3.5]} intensity={2.2} color="#ffd580" distance={10} />
       <mesh position={[0, 0, 0]}>
-        <planeGeometry args={[5.2, 9.2]} />
+        <planeGeometry args={[13.6, 7.8]} />
         <meshStandardMaterial map={texture} roughness={0.7} metalness={0.05} />
       </mesh>
       <Sparkles
@@ -84,7 +84,7 @@ export default function Housewarming3D() {
 
       <div className="w-full">
         <div className="relative w-full h-[75vh] sm:h-[85vh] overflow-hidden bg-[#F3EAD3]">
-          <Canvas camera={{ position: [0, 0, 7.4], fov: 50 }}>
+          <Canvas camera={{ position: [0, 0, 6.2], fov: 48 }}>
             <HousewarmingScene3D progress={progress} />
           </Canvas>
 
