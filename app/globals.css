@@ -73,3 +73,386 @@ body {
 .animate-sweep {
   animation: light-sweep 4.5s ease-in-out infinite;
 }
+
+/* Royal Gateway Exact Styles & Keyframes */
+.rgw-root {
+  --rgw-background: #ffe4b3;
+  --rgw-card: #fff9eb;
+  --rgw-primary: #9e141e;
+  --rgw-gold: #dea645;
+  --rgw-gold-deep: #b16f23;
+}
+
+.font-cinzel-decorative {
+  font-family: var(--font-cinzel-decorative), "Cinzel Decorative", Georgia, serif;
+}
+
+.font-great-vibes {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive;
+}
+
+.font-cormorant {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.rgw-bg-gold-grad {
+  background: linear-gradient(135deg, #dea645, #f3d489, #b16f23);
+}
+
+.rgw-shadow-royal {
+  box-shadow: 0 20px 50px -20px rgba(158, 20, 30, 0.45);
+}
+
+@keyframes rgw-ring {
+  0% {
+    transform: scale(var(--rgw-from, 1));
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(var(--rgw-scale, 2.1));
+    opacity: 0;
+  }
+}
+
+.rgw-ring {
+  will-change: transform, opacity;
+  animation: rgw-ring var(--rgw-time, 1.8s) ease-out var(--rgw-delay, 0s) infinite;
+}
+
+@keyframes rgw-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(var(--rgw-scale, 0.9));
+  }
+}
+
+.rgw-breathe {
+  will-change: transform;
+  animation: rgw-breathe var(--rgw-time, 1.8s) ease-in-out infinite;
+}
+
+@keyframes rgw-dust {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  33% {
+    transform: translate3d(14px, -31vh, 0);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translate3d(-10px, -63vh, 0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(0, -95vh, 0);
+    opacity: 0;
+  }
+}
+
+.rgw-dust {
+  will-change: transform, opacity;
+  animation: rgw-dust var(--rgw-time, 9s) linear var(--rgw-delay, 0s) infinite;
+}
+
+.rgw-paused .rgw-ring,
+.rgw-paused .rgw-breathe,
+.rgw-paused .rgw-dust,
+.pp-paused .pp-sym,
+.pp-paused .pp-sym::before,
+.pp-paused .pp-open-btn,
+.pp-paused .pp-open-btn::before,
+.pp-paused .pp-spark {
+  animation-play-state: paused !important;
+}
+
+/* Padma Paper Exact Styles & Keyframes */
+.pp-root {
+  --pp-plum: #3a1a3c;
+  --pp-plum2: #5b2a58;
+  --pp-cream: #fdf0e6;
+  --pp-peach: #f7d9c4;
+  --pp-gold: #c99a3d;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari), "Tiro Devanagari Hindi", serif;
+}
+
+.pp-door-l {
+  background: var(--pp-plum)
+    radial-gradient(circle at 50% 50%, rgba(201, 154, 61, 0.16) 0 2px, transparent 3px) 0 0 / 26px 26px;
+  box-shadow: 0 0 24px rgba(30, 10, 30, 0.55);
+  will-change: transform;
+  transform: translateZ(0);
+  transition: transform 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.2s;
+}
+
+.pp-door-r {
+  background: var(--pp-plum)
+    radial-gradient(circle at 50% 50%, rgba(201, 154, 61, 0.16) 0 2px, transparent 3px) 0 0 / 26px 26px;
+  box-shadow: 0 0 24px rgba(30, 10, 30, 0.55);
+  will-change: transform;
+  transform: translateZ(0);
+  transition: transform 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.2s;
+}
+
+.pp-door-l::after,
+.pp-door-r::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  border: 2px solid var(--pp-gold);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 6px var(--pp-plum), inset 0 0 0 7px rgba(201, 154, 61, 0.55);
+  pointer-events: none;
+}
+
+.pp-door-l::after {
+  left: 16px;
+  right: 5px;
+}
+
+.pp-door-r::after {
+  right: 16px;
+  left: 5px;
+}
+
+.pp-intro.is-open .pp-door-l {
+  transform: translateX(-102%);
+}
+
+.pp-intro.is-open .pp-door-r {
+  transform: translateX(102%);
+}
+
+.pp-sym {
+  background: var(--pp-peach) url("/templates/padma-paper/media/ganesha.webp") center / 72% no-repeat;
+  border: 3px solid var(--pp-gold);
+  will-change: transform;
+  animation: pp-pop 1s cubic-bezier(0.2, 1.4, 0.4, 1) 0.15s backwards, pp-float 4.6s ease-in-out 1.2s infinite;
+}
+
+.pp-sym::before {
+  content: "";
+  position: absolute;
+  inset: -26%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 207, 122, 0.35) 0%, rgba(201, 154, 61, 0.12) 55%, transparent 72%);
+  will-change: transform;
+  animation: pp-spin 9s linear infinite;
+}
+
+.pp-open-btn {
+  background: var(--pp-plum);
+  color: var(--pp-cream);
+  outline: 2px solid var(--pp-gold);
+  outline-offset: 3px;
+  box-shadow: 0 8px 22px rgba(58, 26, 60, 0.4);
+  will-change: transform;
+  animation: pp-bob 2.6s ease-in-out infinite, pp-fadein 1s ease 1.2s backwards;
+}
+
+.pp-open-btn::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  will-change: transform;
+  animation: pp-shine 3.2s ease-in-out 1.8s infinite;
+}
+
+.pp-spark {
+  background: #f6d98a;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  will-change: transform, opacity;
+  animation: pp-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes pp-pop {
+  from { opacity: 0; scale: 0.4; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes pp-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes pp-spin {
+  to { rotate: 360deg; }
+}
+@keyframes pp-rise {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes pp-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -8px); }
+}
+@keyframes pp-fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pp-ring {
+  0% { box-shadow: 0 8px 22px rgba(58, 26, 60, 0.4), 0 0 0 0 rgba(201, 154, 61, 0.65); }
+  100% { box-shadow: 0 8px 22px rgba(58, 26, 60, 0.4), 0 0 0 22px rgba(201, 154, 61, 0); }
+}
+@keyframes pp-shine {
+  0%, 40% { transform: translateX(-140%) skewX(-20deg); }
+  75%, 100% { transform: translateX(320%) skewX(-20deg); }
+}
+@keyframes pp-sway {
+  from { rotate: -2.5deg; }
+  to { rotate: 2.5deg; }
+}
+@keyframes pp-twinkle {
+  0%, 100% { opacity: 0; scale: 0.3; }
+  50% { opacity: 1; scale: 1.1; }
+}
+@keyframes pp-kb {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+
+/* Pearl Knot Exact Styles & Keyframes */
+.pk-root {
+  --pk-surface: #fffaf4;
+  --pk-surface-deep: #f4ebe4;
+  --pk-ink: #342c2f;
+  --pk-accent: #c7a77a;
+  --pk-gold: #c6a46e;
+  --pk-rsvp: #111c39;
+  --pk-hero-overlay: rgba(7, 15, 38, 0.18);
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel), Cinzel, Georgia, serif;
+}
+
+.font-jost {
+  font-family: var(--font-jost), Jost, system-ui, sans-serif;
+}
+
+.pk-intro-action {
+  animation: pk-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pk-pulse {
+  50% {
+    opacity: 0.45;
+    transform: translateY(2px);
+  }
+}
+
+.pk-scroll-line {
+  transform-origin: top;
+  animation: pk-scrollLine 1.8s ease-in-out infinite;
+}
+
+@keyframes pk-scrollLine {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Bloom Garden Exact Styles & Keyframes */
+.bg-root {
+  --bg-surface: #fbf4ef;
+  --bg-ink: #4a4038;
+  --bg-accent: #c98b9b;
+  --bg-story: #f4e9e2;
+  --bg-veil: rgba(60, 44, 50, 0.42);
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.font-forum {
+  font-family: var(--font-forum), Forum, Georgia, serif;
+}
+
+.bg-hint-sub {
+  animation: bg-hintPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes bg-hintPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bg-nameWipe {
+  from {
+    clip-path: inset(0 0 110% 0);
+    opacity: 0;
+    transform: translateY(0.24em);
+  }
+  to {
+    clip-path: inset(0 0 -10% 0);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bg-name-wipe {
+  clip-path: inset(0 0 110% 0);
+  opacity: 0;
+}
+
+.bg-root.is-open .bg-name-1 {
+  animation: bg-nameWipe 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.5s forwards;
+}
+
+.bg-root.is-open .bg-name-amp {
+  animation: bg-nameWipe 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.72s forwards;
+}
+
+.bg-root.is-open .bg-name-2 {
+  animation: bg-nameWipe 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.92s forwards;
+}
+
+.bg-ken-burns {
+  animation: bg-kenBurns 26s ease-in-out infinite alternate;
+}
+
+@keyframes bg-kenBurns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12) translateY(-1.5%);
+  }
+}
+
+.bg-scroll-dot {
+  animation: bg-scrollDrop 2.2s ease-in-out infinite;
+}
+
+@keyframes bg-scrollDrop {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}

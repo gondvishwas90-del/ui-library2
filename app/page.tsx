@@ -2,17 +2,11 @@
 
 import React, { useState } from "react";
 import Navbar, { Category } from "./components/Navbar";
-import MughalWedding3D from "./components/MughalWedding3D";
-import Housewarming3D from "./components/Housewarming3D";
-import PalaceCourtyard3D from "./components/PalaceCourtyard3D";
-import SaveTheDate3D from "./components/SaveTheDate3D";
-import PortalDoor3D from "./components/PortalDoor3D";
-import LakesideMandap3D from "./components/LakesideMandap3D";
-import RoyalSaga3D from "./components/RoyalSaga3D";
-import PastelLotus3D from "./components/PastelLotus3D";
-import MehendiBazaar3D from "./components/MehendiBazaar3D";
-import JaliCourtyard3D from "./components/JaliCourtyard3D";
-import RadhaKrishnaSketch3D from "./components/RadhaKrishnaSketch3D";
+import RoyalGateway from "./components/RoyalGateway";
+import PadmaPaperGateway from "./components/PadmaPaperGateway";
+import PearlKnotGateway from "./components/PearlKnotGateway";
+import BloomGardenGateway from "./components/BloomGardenGateway";
+import HousewarmingPinGateway from "./components/HousewarmingPinGateway";
 import WeddingAnnouncement1 from "./components/WeddingAnnouncement1";
 import WeddingAnnouncement2 from "./components/WeddingAnnouncement2";
 import WeddingAnnouncement3 from "./components/WeddingAnnouncement3";
@@ -32,17 +26,11 @@ export default function Home() {
       <main className="w-full max-w-[1920px] mx-auto pb-32">
         {activeCategory === "HOME" ? (
           <>
-            <MughalWedding3D />
-            <Housewarming3D />
-            <PalaceCourtyard3D />
-            <SaveTheDate3D />
-            <PortalDoor3D />
-            <LakesideMandap3D />
-            <RoyalSaga3D />
-            <PastelLotus3D />
-            <MehendiBazaar3D />
-            <JaliCourtyard3D />
-            <RadhaKrishnaSketch3D />
+            <RoyalGateway />
+            <PadmaPaperGateway />
+            <PearlKnotGateway />
+            <BloomGardenGateway />
+            <HousewarmingPinGateway />
           </>
         ) : activeCategory === "WEDDING ANNOUNCEMENT" ? (
           <>
