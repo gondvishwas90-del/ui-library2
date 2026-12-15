@@ -82,42 +82,8 @@ export default function MughalWedding3D() {
         dark
       />
 
-      <div className="py-10 px-4 flex flex-col items-center justify-center">
-        <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
-          {(
-            [
-              { id: "intro", label: "01 Push-In", p: 0.15 },
-              { id: "screen1", label: "02 Couple", p: 0.5 },
-              { id: "screen2", label: "03 Date & Venue", p: 0.85 },
-            ] as const
-          ).map((b) => (
-            <button
-              key={b.id}
-              type="button"
-              onClick={() => {
-                setAutoPlay(false);
-                setProgress(b.p);
-                setBeat(b.id);
-              }}
-              className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
-                beat === b.id
-                  ? "bg-[#d4af7a] text-[#1a1412] border-[#d4af7a]"
-                  : "bg-black/40 text-[#f7f1e7]/80 border-white/20 hover:border-white/50"
-              }`}
-            >
-              {b.label}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={handleReplay}
-            className="px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 hover:bg-white/20 text-[#f7f1e7] cursor-pointer"
-          >
-            Replay 13.17s ↺
-          </button>
-        </div>
-
-        <div className="relative w-full max-w-[400px] aspect-[9/16] rounded-3xl overflow-hidden border border-[#d4af7a]/35 shadow-[0_30px_80px_rgba(0,0,0,0.85)] bg-[#1a1412]">
+      <div className="py-8 sm:py-10 px-4 flex flex-col items-center justify-center">
+        <div className="relative w-full max-w-[92vw] sm:max-w-[420px] md:max-w-[460px] lg:max-w-[500px] xl:max-w-[540px] aspect-[9/16] max-h-[82vh] rounded-3xl overflow-hidden border border-[#d4af7a]/35 shadow-[0_30px_80px_rgba(0,0,0,0.85)] bg-[#1a1412]">
           <Canvas camera={{ position: [0, 0, 7.4], fov: 50 }}>
             <Scene3D progress={progress} />
           </Canvas>
