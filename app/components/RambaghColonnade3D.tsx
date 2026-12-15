@@ -79,9 +79,8 @@ export default function RambaghColonnade3D() {
 
           {/* Center Arch Invitation Copy */}
           <div
-            className={`absolute inset-x-8 top-[16%] bottom-[22%] flex flex-col items-center justify-center text-center text-[#3D2B1F] z-20 pointer-events-none transition-all duration-1000 ${
-              revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className={`absolute inset-x-8 top-[16%] bottom-[22%] flex flex-col items-center justify-center text-center text-[#3D2B1F] z-20 pointer-events-none transition-all duration-1000 ${revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
           >
             {/* Crimson & Gold Monogram */}
             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-[#C89B3C] bg-[#8B1E24] flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-[#F5E6D3] shadow-lg">

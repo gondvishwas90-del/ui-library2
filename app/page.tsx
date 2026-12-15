@@ -7,7 +7,16 @@ import Housewarming3D from "./components/Housewarming3D";
 import PalaceCourtyard3D from "./components/PalaceCourtyard3D";
 import SaveTheDate3D from "./components/SaveTheDate3D";
 import PortalDoor3D from "./components/PortalDoor3D";
-import RambaghColonnade3D from "./components/RambaghColonnade3D";
+import LakesideMandap3D from "./components/LakesideMandap3D";
+import RoyalSaga3D from "./components/RoyalSaga3D";
+import PastelLotus3D from "./components/PastelLotus3D";
+import MehendiBazaar3D from "./components/MehendiBazaar3D";
+import JaliCourtyard3D from "./components/JaliCourtyard3D";
+import WeddingAnnouncement1 from "./components/WeddingAnnouncement1";
+import WeddingAnnouncement2 from "./components/WeddingAnnouncement2";
+import WeddingAnnouncement3 from "./components/WeddingAnnouncement3";
+import WeddingAnnouncement4 from "./components/WeddingAnnouncement4";
+import WeddingAnnouncement5 from "./components/WeddingAnnouncement5";
 import SectionHeader from "./components/SectionHeader";
 
 export default function Home() {
@@ -27,7 +36,19 @@ export default function Home() {
             <PalaceCourtyard3D />
             <SaveTheDate3D />
             <PortalDoor3D />
-            <RambaghColonnade3D />
+            <LakesideMandap3D />
+            <RoyalSaga3D />
+            <PastelLotus3D />
+            <MehendiBazaar3D />
+            <JaliCourtyard3D />
+          </>
+        ) : activeCategory === "WEDDING ANNOUNCEMENT" ? (
+          <>
+            <WeddingAnnouncement1 />
+            <WeddingAnnouncement2 />
+            <WeddingAnnouncement3 />
+            <WeddingAnnouncement4 />
+            <WeddingAnnouncement5 />
           </>
         ) : (
           <section className="w-full bg-white text-black border-b border-gray-200">

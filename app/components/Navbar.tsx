@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 
 export const CATEGORIES = [
   "HOME",
+  "WEDDING ANNOUNCEMENT",
   "PRODUCT",
   "CART",
   "CHECKOUT",
