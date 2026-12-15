@@ -128,9 +128,9 @@ export default function PortalDoor3D() {
             <PortalScene isOpen={isOpen} />
           </Canvas>
 
-          {/* Ganesh Logo, Bride & Groom Data (visible when door opens) */}
+          {/* Ganesh Logo, Bride & Groom Image & Data (visible when door opens) */}
           <div
-            className={`pointer-events-none absolute inset-x-8 top-[14%] bottom-[26%] flex flex-col items-center justify-center text-center text-[#3d291a] z-20 transition-all duration-1000 ${
+            className={`pointer-events-none absolute inset-x-8 top-[10%] bottom-[20%] flex flex-col items-center justify-center text-center text-[#3d291a] z-20 transition-all duration-1000 ${
               isOpen ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
           >
@@ -140,10 +140,20 @@ export default function PortalDoor3D() {
             <p className="mt-2 font-serif text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#9E4A47]">
               || Shree Ganeshay Namah ||
             </p>
-            <h3 className="mt-3 font-serif italic text-3xl sm:text-5xl text-[#3d291a] drop-shadow-[0_1px_6px_rgba(255,244,230,0.9)]">
+
+            {/* Bride & Groom Framed Portrait */}
+            <div className="my-3 w-28 h-36 sm:w-36 sm:h-44 rounded-t-full rounded-b-xl overflow-hidden border-2 border-[#d4af7a] shadow-xl bg-[#1a1412]">
+              <img
+                src="/img/mughal-scene.jpg"
+                alt="Bride and Groom"
+                className="w-full h-full object-cover object-bottom scale-125"
+              />
+            </div>
+
+            <h3 className="font-serif italic text-3xl sm:text-5xl text-[#3d291a] drop-shadow-[0_1px_6px_rgba(255,244,230,0.9)]">
               Shanaya &amp; Faran
             </h3>
-            <p className="mt-2 font-serif text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-[#4a3425]">
+            <p className="mt-1.5 font-serif text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-[#4a3425]">
               Bride &amp; Groom · 27 January 2027
             </p>
             <p className="mt-1 font-mono text-[10px] sm:text-xs tracking-[0.16em] uppercase text-[#4a3425]/80">
