@@ -12,6 +12,7 @@ import RoyalSaga3D from "./components/RoyalSaga3D";
 import PastelLotus3D from "./components/PastelLotus3D";
 import MehendiBazaar3D from "./components/MehendiBazaar3D";
 import JaliCourtyard3D from "./components/JaliCourtyard3D";
+import RadhaKrishnaSketch3D from "./components/RadhaKrishnaSketch3D";
 import WeddingAnnouncement1 from "./components/WeddingAnnouncement1";
 import WeddingAnnouncement2 from "./components/WeddingAnnouncement2";
 import WeddingAnnouncement3 from "./components/WeddingAnnouncement3";
@@ -41,6 +42,7 @@ export default function Home() {
             <PastelLotus3D />
             <MehendiBazaar3D />
             <JaliCourtyard3D />
+            <RadhaKrishnaSketch3D />
           </>
         ) : activeCategory === "WEDDING ANNOUNCEMENT" ? (
           <>

@@ -1,0 +1,77 @@
+{
+  "title": "RADHA-KRISHNA COLOR SKETCH VIDEO",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Temple Intro",
+      "night": false,
+      "kicker": "SHUBH VIVAH",
+      "heading": "Sacred Beginnings",
+      "sub": "Auspicious Temple Invocation"
+    },
+    {
+      "id": 2,
+      "name": "Ganesha Invocation",
+      "night": false,
+      "kicker": "।। श्री गणेशाय नमः ।।",
+      "heading": "वक्रतुण्ड महाकाय",
+      "sub": "सूर्यकोटि समप्रभ निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा"
+    },
+    {
+      "id": 3,
+      "name": "Reaching Hands",
+      "night": false,
+      "kicker": "ETERNAL BOND",
+      "heading": "Radha & Krishna",
+      "sub": "Two souls, one sacred promise"
+    },
+    {
+      "id": 4,
+      "name": "Couple & Family",
+      "night": false,
+      "kicker": "WITH THE BLESSINGS OF",
+      "heading": "Darshan & Bhawana",
+      "sub": "S/O Ummed Chandji & Sobha Bothra · G/D/O Late Shri BhanwarLalji & Smt. Hira Devi"
+    },
+    {
+      "id": 5,
+      "name": "Haldi",
+      "night": false,
+      "kicker": "YELLOW & GOLD",
+      "heading": "Haldi",
+      "sub": "Joyous morning on the wooden jhula"
+    },
+    {
+      "id": 6,
+      "name": "Mehendi",
+      "night": false,
+      "kicker": "13TH | AUGUST | 2026",
+      "heading": "Mehendi",
+      "sub": "Henna, music & garden blooms"
+    },
+    {
+      "id": 7,
+      "name": "Sangeet",
+      "night": true,
+      "kicker": "14TH | AUGUST | 2026 | 09:00 PM ONWARDS",
+      "heading": "Sangeet",
+      "sub": "Starlit boat & floating sky lanterns"
+    },
+    {
+      "id": 8,
+      "name": "Wedding",
+      "night": true,
+      "kicker": "15TH | AUGUST | 2026",
+      "heading": "Wedding",
+      "sub": "Sacred Varmala Ceremony"
+    },
+    {
+      "id": 9,
+      "name": "Reception",
+      "night": true,
+      "kicker": "16TH | AUGUST | 2026 | 06:00 PM ONWARDS",
+      "heading": "Reception",
+      "sub": "Flat No. 401, Sai Annapurna Enclave"
+    }
+  ]
+}
