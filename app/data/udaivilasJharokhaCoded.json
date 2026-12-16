@@ -1,0 +1,69 @@
+{
+  "cta": {
+    "pill": "Tap to Enter Celebration",
+    "sub": "Tap to open"
+  },
+  "venue": "Venue : Oberoi Udaivilas",
+  "city": "Pichola, Udaipur, Rajasthan",
+  "scene1": {
+    "monogram": "KA",
+    "arcLeft": "BOUND BY LOVE",
+    "arcRight": "SEALED BY VOWS",
+    "couple": "Kabir & Advika"
+  },
+  "scene2": {
+    "mantra": "|| SHREE GANESHAYA NAMAHA ||",
+    "hosts": "ANANYA & ABEER OBEROI",
+    "invite": "REQUEST THE PLEASURE OF YOUR\nCOMPANY ON THE AUSPICIOUS OCCASION\nOF MARRIAGE OF THEIR SON",
+    "groom": "Kabir",
+    "connector": "with",
+    "bride": "Advika",
+    "brideParents": "(D/O. NEHA - KUNAL AGRAWAL, DELHI)"
+  },
+  "scene3": {
+    "month": "OCT",
+    "dayLine": "SUNDAY\n26th",
+    "year": "2025",
+    "title": "Mehendi",
+    "time": "10 AM"
+  },
+  "scene4": {
+    "month": "OCT",
+    "dayLine": "SUNDAY\n26th",
+    "year": "2025",
+    "title": "Haldi",
+    "time": "12 PM"
+  },
+  "scene5": {
+    "month": "OCT",
+    "dayLine": "MONDAY\n27th",
+    "year": "2025",
+    "title": "Phere",
+    "time": "5 PM"
+  },
+  "scene6": {
+    "month": "OCT",
+    "dayLine": "MONDAY\n27th",
+    "year": "2025",
+    "title": "Reception",
+    "time": "8 PM ONWARDS"
+  },
+  "scene7": {
+    "groups": [
+      {
+        "heading": "Desiring Your Presence :",
+        "names": "Kalpana - Dr. Anil Kothari\nAmit - Surbhi Choudhary\nSumit - Bhavna Choudhary"
+      },
+      {
+        "heading": "Awaiting to Welcome You :",
+        "names": "Dr. Rajiv - Sangeeta Oberoi\nNishith - Neeta Oberoi\nDr. Urvija - Dr. Nirag Tupkar"
+      },
+      {
+        "heading": "Special Request :",
+        "names": "Achal Kumudini Oberoi\nRajesh Sangeeta Oberoi"
+      }
+    ],
+    "estLabel": "Establishments",
+    "estNames": "TREASURE BOX\nXIMI VOGUE"
+  }
+}

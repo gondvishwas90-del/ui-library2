@@ -1,0 +1,58 @@
+{
+  "couple": "Hardik & Kajal",
+  "cta": {
+    "pill": "Tap to Enter Palace",
+    "sub": "Tap to open"
+  },
+  "scene2": {
+    "tagline": "THE START OF A BEAUTIFUL JOURNEY..."
+  },
+  "scene3": {
+    "scriptTitle": "A Toast to Love",
+    "event": "WELCOME DINNER",
+    "date": "DECEMBER 2, 2025",
+    "time": "7·00 PM",
+    "venue": "THEME · TAJ HOTEL",
+    "dressCode": "DRESS CODE · WESTERN CHIC"
+  },
+  "scene4": {
+    "scriptTitle": "The Bridgerton Gala",
+    "event": "BRUNCH",
+    "date": "DECEMBER 3, 2025",
+    "time": "12·30 PM",
+    "venue": "MOONAR HOTEL",
+    "dressCode": "DRESS CODE · ENGLISH VINTAGE GLAM"
+  },
+  "scene5": {
+    "scriptTitle": "Jashn-E-Ishq",
+    "event": "SANGEET",
+    "date": "DECEMBER 3, 2025",
+    "time": "7·00 PM",
+    "venue": "ZENANA MAHAL",
+    "dressCode": "DRESS CODE · INDIAN GLAMOROUS"
+  },
+  "scene6": {
+    "scriptTitle": "Rasmon ka Rishta",
+    "event": "BHAAT & MAYRA",
+    "date": "DECEMBER 4, 2025",
+    "time": "9·30 AM",
+    "venue": "ZENANA MAHAL",
+    "dressCode": "DRESS CODE · FESTIVE INDIAN"
+  },
+  "scene7": {
+    "scriptTitle": "Shagna di Shaam",
+    "event": "WEDDING",
+    "date": "DECEMBER 4, 2025",
+    "time": "3·00 PM ONWARDS",
+    "venue": "UDAIPUR PALACE",
+    "dressCode": "DRESS CODE · ROYAL & RAJWADI"
+  },
+  "scene8": {
+    "blessingsLabel": "WITH THE BLESSINGS OF:",
+    "elders": "LATE SMT KAMLA DEVI & LATE SH FULCHANDJI ARYA\nSMT VISHUDHA DEVI & SH RAMRICHPALJI ARYA\nSMT NIRMALA DEVI & SH JAGDISHJI ARYA",
+    "regardsLabel": "WARM REGARDS,",
+    "family": "Arya Family",
+    "closing": "WE LOOK FORWARD\nTO YOUR PRESENCE.",
+    "hashtag": "#forever"
+  }
+}

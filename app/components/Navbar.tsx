@@ -3,19 +3,19 @@
 import React, { useRef } from "react";
 
 export const CATEGORIES = [
-  "HOME",
+  "WELCOME GATE",
+  "HERO / WEDDING INTRODUCTION",
   "WEDDING ANNOUNCEMENT",
-  "PRODUCT",
-  "CART",
-  "CHECKOUT",
-  "ORDER",
-  "ACCOUNT",
-  "OFFERS / DEALS",
-  "BLOG",
-  "ABOUT",
-  "CONTACT",
-  "ERROR / EMPTY",
-  "GLOBAL MAJOR",
+  "BRIDE & GROOM INTRODUCTION",
+  "OUR STORY",
+  "WEDDING COUNTDOWN",
+  "WEDDING EVENTS",
+  "EVENT DETAILS",
+  "WEDDING PHOTO GALLERY",
+  "VENUE & LOCATION",
+  "RSVP SECTION",
+  "WEDDING WISHES",
+  "THANK YOU / CLOSING SECTION",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -38,7 +38,7 @@ export default function Navbar({ activeCategory, onSelectCategory }: NavbarProps
         {/* Brand */}
         <button
           type="button"
-          onClick={() => onSelectCategory("HOME")}
+          onClick={() => onSelectCategory("WELCOME GATE")}
           className="flex items-center gap-2 shrink-0 cursor-pointer"
         >
           <span className="inline-flex items-center justify-center bg-black text-white text-[10px] font-black tracking-widest px-1.5 py-0.5">

@@ -1,0 +1,77 @@
+{
+  "monogram": {
+    "initials": "CD",
+    "couple": "Divya & Chirag"
+  },
+  "scene1": {
+    "ctaPill": "Tap to Enter Palace",
+    "ctaSub": "Tap to open"
+  },
+  "scene2": {
+    "mantras": [
+      "|| Shree Ganeshay Namah ||",
+      "|| Shree Shankeshwaray Namah ||"
+    ],
+    "bride": "Divya",
+    "connector": "&",
+    "groom": "Chirag Ji",
+    "dates": "17th & 18th February, 2026",
+    "venueLabel": "Venue",
+    "venue": "Kings Aravali Resort, Nakoda Ji, Balotra, Rajasthan",
+    "hashtag": "#C&D Wedding",
+    "familyInvite": "Chhajed family requests your gracious presence for the wedding celebration of our beloved daughter",
+    "brideLineage": "D/o Smt. Manju & Shri Ashok Chhajed\nG d/o Lt. Smt. Ghisidevi & Lt. Shri Mohanraj Ji Chhajed",
+    "groomLineage": "S/o Smt. Sangeeta & Shri Vinod Ji Lodha\nG s/o Lt. Smt. Paaniben & Lt. Shri Jugraj Ji Lodha"
+  },
+  "scene3": {
+    "bookTitleBride": "Divya",
+    "bookConnector": "with",
+    "bookTitleGroom": "Chirag Ji",
+    "title": "haldi ke rang · carnival ke sang",
+    "day": "Tuesday",
+    "date": "17th",
+    "month": "Feb",
+    "year": "2026",
+    "timings": "Carnival - 11.00 am\n(Haldi & Lunch - 12.00 pm Onwards)",
+    "venue": "Kings Pavillion"
+  },
+  "scene4": {
+    "title": "bandoli & sangeet",
+    "day": "Tuesday",
+    "date": "17th",
+    "month": "Feb",
+    "year": "2026",
+    "timings": "Bandoli - 5.30 pm  ·  Sangeet - 7.00 pm\nFollowed by Dinner 7.00 pm onwards\n(Chauvihaar 5.00 pm onwards)",
+    "venue": "Madhuban Lawn"
+  },
+  "scene5": {
+    "sajjanTitle": "sajjan goth",
+    "sajjanSub": "(Rajwada Bhojan) · 11.30 am onwards · Kings Court",
+    "baraatTitle": "baraat swagat",
+    "day": "Wednesday",
+    "date": "18th",
+    "month": "Feb",
+    "year": "2026",
+    "baraatSub": "3.30 pm onwards · Main Entrance at Reception"
+  },
+  "scene6": {
+    "pherasTitle": "saath phere ek wada",
+    "day": "Wednesday",
+    "date": "18th",
+    "month": "Feb",
+    "year": "2026",
+    "pherasTimings": "Varmala - 4.00 pm  ·  Pheras - 4.46 pm onwards",
+    "receptionTitle": "reception",
+    "receptionTimings": "8.00 pm Onwards  ·  (Chauvihaar 5.00 pm onwards)",
+    "venue": "Madhuban Lawn"
+  },
+  "scene7": {
+    "blessingsTitle": "Divya Ashish",
+    "blessingsNames": "Lt. Shri Mohanraj Ji, Lt. Shri Sohanraj Ji,\nLt. Shri Sukhanraj Ji & Lt. Shri Madanraj Ji Chhajed",
+    "sidesTitle": "Warm Regards",
+    "sidesBody": "Nanihaal Paksh: Patwari Family (Mandavala - Madurai)\nSamdhi Paksh: Shri Vinod Ji & Naresh Ji Lodha (Ghanerao - Mumbai)\n& Chhajed Family (Malgadh - Pali - Mumbai - Jodhpur)",
+    "rsvpTitle": "RSVP",
+    "rsvpList": "Shantilal Chhajed - 98332 98661  ·  Vikas Chhajed - 97023 46666\nMahavir Chhajed - 74909 99200  ·  Gaurang Chhajed - 99873 88996",
+    "venue": "Kings Aravali Resort, Nakoda Ji, Balotra, Rajasthan"
+  }
+}

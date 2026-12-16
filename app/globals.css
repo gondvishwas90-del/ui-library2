@@ -344,30 +344,81 @@ body {
 
 .pk-intro-action {
   animation: pk-pulse 1.8s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 @keyframes pk-pulse {
   50% {
     opacity: 0.45;
-    transform: translateY(2px);
+    transform: translate3d(0, 2px, 0);
   }
 }
 
 .pk-scroll-line {
   transform-origin: top;
   animation: pk-scrollLine 1.8s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 @keyframes pk-scrollLine {
   0%,
   100% {
-    transform: scaleY(0.4);
+    transform: scaleY(0.4) translateZ(0);
     opacity: 0.3;
   }
   50% {
-    transform: scaleY(1);
+    transform: scaleY(1) translateZ(0);
     opacity: 1;
   }
+}
+
+.pk-brooch-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 238, 0.75) 0%,
+    rgba(232, 206, 165, 0.35) 45%,
+    transparent 74%
+  );
+  animation: pk-broochBreath 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes pk-broochBreath {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.16);
+    opacity: 0.9;
+  }
+}
+
+.pk-star {
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fffdf7 0%, rgba(255, 244, 214, 0.55) 45%, transparent 72%);
+  animation: pk-twinkle 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes pk-twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.75) translateZ(0);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.25) translateZ(0);
+  }
+}
+
+.pk-paused .pk-intro-action,
+.pk-paused .pk-scroll-line,
+.pk-paused .pk-brooch-glow,
+.pk-paused .pk-star {
+  animation-play-state: paused !important;
 }
 
 /* Bloom Garden Exact Styles & Keyframes */
@@ -443,16 +494,236 @@ body {
 
 .bg-scroll-dot {
   animation: bg-scrollDrop 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 @keyframes bg-scrollDrop {
   0%,
   100% {
-    transform: scaleY(0.4);
+    transform: scaleY(0.4) translateZ(0);
     opacity: 0.4;
   }
   50% {
-    transform: scaleY(1);
+    transform: scaleY(1) translateZ(0);
     opacity: 1;
   }
+}
+
+.bg-seal-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 245, 224, 0.85) 0%,
+    rgba(222, 186, 130, 0.42) 45%,
+    transparent 74%
+  );
+  animation: bg-sealBreath 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes bg-sealBreath {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.16);
+    opacity: 0.92;
+  }
+}
+
+.bg-paused .bg-hint-sub,
+.bg-paused .bg-seal-glow,
+.bg-paused .bg-ken-burns,
+.bg-paused .bg-scroll-dot {
+  animation-play-state: paused !important;
+}
+
+/* Royal Jharokha Pin Gateway Ambient Sparkle */
+.rjp-sparkle {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 245, 214, 0.95) 0%, rgba(212, 170, 96, 0.5) 45%, transparent 74%);
+  animation: rjp-twinkle 3.1s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes rjp-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.75) translateZ(0);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.25) translateZ(0);
+  }
+}
+
+.rjp-paused .rjp-sparkle,
+.rjp-paused .pk-intro-action {
+  animation-play-state: paused !important;
+}
+
+/* Sage Palace 3D Gateway Ambient Animations */
+.spg-lantern {
+  transform-origin: top center;
+  animation: spg-sway 4.2s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes spg-sway {
+  from {
+    transform: rotate(-3deg) translateZ(0);
+  }
+  to {
+    transform: rotate(3deg) translateZ(0);
+  }
+}
+
+.spg-sparkle {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 245, 214, 0.95) 0%, rgba(212, 170, 96, 0.48) 45%, transparent 74%);
+  animation: spg-twinkle 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes spg-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.75) translateZ(0);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.28) translateZ(0);
+  }
+}
+
+.spg-paused .spg-lantern,
+.spg-paused .spg-sparkle,
+.spg-paused .pk-intro-action {
+  animation-play-state: paused !important;
+}
+
+/* Tropical Garden Panorama Pure Code Animations */
+.tgp-garland {
+  transform-origin: top center;
+  animation: tgp-sway 4.4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes tgp-sway {
+  from {
+    transform: rotate(-2.5deg) translateZ(0);
+  }
+  to {
+    transform: rotate(2.5deg) translateZ(0);
+  }
+}
+
+.tgp-flame {
+  transform-origin: bottom center;
+  animation: tgp-flicker 1.3s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes tgp-flicker {
+  from {
+    transform: scaleY(0.92) scaleX(0.95) translateZ(0);
+    opacity: 0.85;
+  }
+  to {
+    transform: scaleY(1.1) scaleX(1.06) translateZ(0);
+    opacity: 1;
+  }
+}
+
+.tgp-butterfly {
+  animation: tgp-flutter 5.4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes tgp-flutter {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(26px, -18px, 0) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(52px, -6px, 0) rotate(-4deg);
+  }
+}
+
+.tgp-paused .tgp-garland,
+.tgp-paused .tgp-flame,
+.tgp-paused .tgp-butterfly,
+.tgp-paused .pk-intro-action {
+  animation-play-state: paused !important;
+}
+
+/* Marble Palace 3D Gateway Animations */
+.mpg-star {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(210, 228, 255, 0.5) 45%, transparent 74%);
+  animation: mpg-twinkle 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes mpg-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.75) translateZ(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25) translateZ(0);
+  }
+}
+
+.mpg-paused .mpg-star,
+.mpg-paused .pk-intro-action {
+  animation-play-state: paused !important;
+}
+
+/* Udaivilas Jharokha Pure Code Animations */
+.ujg-sway {
+  transform-origin: top center;
+  animation: ujg-swayAnim 4.3s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ujg-swayAnim {
+  from {
+    transform: rotate(-2.5deg) translateZ(0);
+  }
+  to {
+    transform: rotate(2.5deg) translateZ(0);
+  }
+}
+
+.ujg-star {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 245, 214, 0.96) 0%, rgba(235, 198, 130, 0.5) 45%, transparent 74%);
+  animation: ujg-twinkle 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ujg-twinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.75) translateZ(0);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.28) translateZ(0);
+  }
+}
+
+.ujg-paused .ujg-sway,
+.ujg-paused .ujg-star,
+.ujg-paused .pk-intro-action {
+  animation-play-state: paused !important;
 }

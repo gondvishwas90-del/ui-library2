@@ -1,0 +1,55 @@
+{
+  "scene1": {
+    "mantraTop": "|| श्री गणेशाय नमः ||",
+    "shlokaLine1": "वक्रतुण्ड महाकाय सूर्यकोटिसमप्रभ।",
+    "shlokaLine2": "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"
+  },
+  "scene2": {
+    "blessings": ["JAI AMBE MAA", "JAI BHUVNESHWARI MAA"],
+    "brideParents": "SHRI ASHOK AMRITLAL NAYAK &\nSMT. GEETA ASHOK NAYAK",
+    "inviteLine": "CORDIALLY INVITES YOUR GRACIOUS PRESENCE ON THE WEDDING CELEBRATION OF THEIR BELOVED DAUGHTER",
+    "bride": "Poonam",
+    "connector": "WITH",
+    "groom": "Jimil",
+    "groomParents": "SON OF SHRI. DHIRAJLAL NANJI SHAH &\nSMT. MANJULA DHIRAJLAL SHAH"
+  },
+  "scene3": {
+    "title": "Sangeet & Cocktail",
+    "subtitle": "Put on your dancing shoes and get ready for an evening full of fun, frolic and dance",
+    "theme": "- A Filmy Night to Remember -",
+    "day": "WEDNESDAY",
+    "dateNum": "23",
+    "monthYear": "AUGUST 2023",
+    "time": "7:30 PM onwards",
+    "venue": "THE BALLROOM-JADE GARDEN\nNEXT TO JEWEL OF INDIA,\nNEHRU PLANETARIUM WORLI, MUMBAI",
+    "dressCode": "DRESS CODE: INDO-WESTERN"
+  },
+  "scene4": {
+    "eyebrow": "PLEASE JOIN US TO CELEBRATE THE TALE OF",
+    "hashtag": "#JimmyPoo"
+  },
+  "scene5": {
+    "title": "Wedding",
+    "subtitle": "BLESS THE COUPLE",
+    "tag": "As they tie the knot",
+    "dateLine": "THURSDAY · 24 AUGUST 2023",
+    "rituals": "BARAAT SWAGAT 10:00 AM  ·  HAST MELAP 12:39 PM\nPHERAS: 12:45 PM  ·  Followed by Lunch",
+    "venue": "THE BALLROOM, TAJ MAHAL PALACE HOTEL\nOPP. GATEWAY OF INDIA",
+    "dressCode": "Dress Code: Bright Pastel Ethnic Wear"
+  },
+  "scene6": {
+    "title": "Reception",
+    "of": "of",
+    "couple": "Poonam and Jimil",
+    "dateLine": "THURSDAY · 24 AUGUST 2023",
+    "time": "7:00 PM onwards",
+    "venue": "THE CRYSTAL ROOM,\nTAJ MAHAL PALACE HOTEL\nOPP. GATEWAY OF INDIA",
+    "dressCode": "Dress Code: Suits and Shimmery Gowns"
+  },
+  "scene7": {
+    "title": "Awaiting your presence",
+    "hosts": "MR. SUNNY NAYAK\nDR. CHANDNI NAYAK",
+    "note": "No Gifts / No Bouquets  ·  Blessings only",
+    "closing": "Grace the occasion with your presence and bless the couple as they embark on this new journey."
+  }
+}

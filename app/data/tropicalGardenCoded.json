@@ -1,0 +1,58 @@
+{
+  "cta": {
+    "pill": "Tap to Part Leaves",
+    "sub": "Tap to open"
+  },
+  "panel1": {
+    "couple": "Aadil & Saniya",
+    "dates": "11 & 12 MARCH, 2026",
+    "city": "NEW DELHI"
+  },
+  "panel2": {
+    "blessing": "With divine grace and the blessings of our elders,",
+    "hosts": "ARCHANA & AMIT",
+    "invite": "invites you to the wedding of her beloved son",
+    "groom": "AADIL",
+    "groomParents": "( G/s of Lt. Smt. Urmila Devi & Lt. Sh. Radheyshyam Agarwal )",
+    "connector": "with",
+    "bride": "SANIYA",
+    "brideParents": "( D/o Smt. Renu Tayal & Sh. Ashish Tayal )"
+  },
+  "panel3": {
+    "title": "Mehendi",
+    "sub": "Followed by Lunch",
+    "dayNum": "11",
+    "monthYear": "March, 2026",
+    "time": "2:00 pm onwards",
+    "venue": "The Oberoi, New Delhi"
+  },
+  "panel4": {
+    "title": "Cocktail & Engagement",
+    "sub": "Followed by Dinner",
+    "dayNum": "11",
+    "monthYear": "March, 2026",
+    "time": "7:00 pm onwards",
+    "venue": "The Oberoi, New Delhi"
+  },
+  "panel5": {
+    "title": "Sunshine Soiree",
+    "sub": "Hues of Haldi & Love",
+    "dayNum": "12",
+    "monthYear": "March, 2026",
+    "time": "10:00 am onwards",
+    "venue": "The Oberoi, New Delhi"
+  },
+  "panel6": {
+    "title": "Wedding",
+    "dayNum": "12",
+    "monthYear": "March, 2026",
+    "timings": "Ghurchari : 7:00 pm  ·  Baraat : 8:00 pm  ·  Dinner : 9 pm",
+    "venue": "The Oberoi, New Delhi"
+  },
+  "panel7": {
+    "quote": "As we gather to celebrate love and togetherness, we hope you will be a part of these cherished moments.",
+    "family": "Agarwal's",
+    "regards": "With Warm Regards,",
+    "hosts": "Sakshi & Piyush"
+  }
+}
