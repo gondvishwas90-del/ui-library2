@@ -1,0 +1,146 @@
+/* Standalone styles for Peacock Royal Bride & Groom Introduction Suite */
+.pr-root {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.pr-font-script {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive;
+}
+
+.pr-font-serif {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.pr-font-caps {
+  font-family: var(--font-cinzel), "Cinzel", Georgia, serif;
+}
+
+.pr-gold-foil {
+  background: linear-gradient(
+    180deg,
+    #fce6a2 0%,
+    #e5bc63 42%,
+    #b6802b 76%,
+    #e8c675 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pr-haldi-gold {
+  background: linear-gradient(
+    180deg,
+    #e9c66a 0%,
+    #c7932e 48%,
+    #9f6d19 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pr-wedding-gold {
+  background: linear-gradient(
+    180deg,
+    #d29b3e 0%,
+    #a56f20 55%,
+    #7f5011 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes prPetalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8%, 0) rotate(0deg) scale(0.85);
+  }
+  12% {
+    opacity: var(--pr-o, 0.85);
+  }
+  85% {
+    opacity: var(--pr-o, 0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--pr-dx, 26px), 108cqh, 0) rotate(290deg) scale(1);
+  }
+}
+
+.pr-petal {
+  will-change: transform, opacity;
+  animation: prPetalDrift var(--pr-t, 8s) linear var(--pr-d, 0s) infinite;
+}
+
+@keyframes prDustFloat {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(var(--pr-dx, 8px), -18px, 0) scale(1.25);
+  }
+}
+
+.pr-dust {
+  will-change: transform, opacity;
+  animation: prDustFloat var(--pr-t, 3.6s) ease-in-out var(--pr-d, 0s) infinite;
+}
+
+@keyframes prSparkleArc {
+  0% {
+    stroke-dashoffset: 260;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: -40;
+    opacity: 0;
+  }
+}
+
+.pr-sparkle-arc {
+  stroke-dasharray: 260;
+  animation: prSparkleArc 1.5s ease-in-out infinite;
+}
+
+@keyframes prJhulaSway {
+  0%,
+  100% {
+    transform: scale(1.03) rotate(-0.6deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(0.6deg);
+  }
+}
+
+.pr-jhula-sway {
+  transform-origin: 50% 0%;
+  animation: prJhulaSway 5.5s ease-in-out infinite;
+}
+
+.pr-paused .pr-petal,
+.pr-paused .pr-dust,
+.pr-paused .pr-sparkle-arc,
+.pr-paused .pr-jhula-sway {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-petal,
+  .pr-dust,
+  .pr-sparkle-arc,
+  .pr-jhula-sway {
+    animation: none !important;
+  }
+}

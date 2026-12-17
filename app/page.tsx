@@ -22,6 +22,7 @@ import RingCeremonySection from "./components/hero-intro/RingCeremonySection";
 import RoyalKansalSection from "./components/hero-intro/RoyalKansalSection";
 import ShivaTempleSection from "./components/hero-intro/ShivaTempleSection";
 import RoseCountdownSection from "./components/countdown/RoseCountdownSection";
+import PeacockRoyalSection from "./components/bride-groom/PeacockRoyalSection";
 import SectionHeader from "./components/SectionHeader";
 
 export default function Home() {
@@ -59,6 +60,7 @@ export default function Home() {
             <RingCeremonySection />
             <RoyalKansalSection />
             <ShivaTempleSection />
+            <PeacockRoyalSection />
           </>
         ) : activeCategory === "WEDDING ANNOUNCEMENT" ? (
           <>
