@@ -81,8 +81,8 @@ export default function RoyalFestivitiesStory({
       {/* Sticky Backdrop + Mandalas + Frame + Petals (stays pinned inside this section) */}
       <RoyalFestivitiesBg assetBase={config.assetBase} pageProgress={smoothMandala} />
 
-      {/* Main Content Container */}
-      <div className="relative z-10 overflow-x-clip px-4 py-16 md:px-6 md:py-28">
+      {/* Main Content Container (overflow-hidden prevents transformed car track from adding phantom scrollHeight) */}
+      <div className="relative z-10 overflow-hidden px-4 pb-36 pt-16 md:px-6 md:pb-48 md:pt-28">
         {/* Heading Block */}
         <header className="mb-8 text-center md:mb-14">
           <motion.p
@@ -215,7 +215,7 @@ export default function RoyalFestivitiesStory({
                         : { opacity: 0, x: isCardLeft ? -40 : 40, y: 28 }
                     }
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
-                    viewport={{ once: true, amount: 0.08 }}
+                    viewport={{ once: true, amount: 0.02 }}
                     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                     className={`col-start-2 row-start-1 ${
                       isCardLeft ? "md:col-start-1" : "md:col-start-3"
@@ -232,7 +232,7 @@ export default function RoyalFestivitiesStory({
                         : { opacity: 0, x: isCardLeft ? 30 : -30, y: 28 }
                     }
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
-                    viewport={{ once: true, amount: 0.08 }}
+                    viewport={{ once: true, amount: 0.02 }}
                     transition={{
                       duration: 0.8,
                       delay: 0.15,

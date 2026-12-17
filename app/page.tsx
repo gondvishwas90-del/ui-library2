@@ -18,6 +18,10 @@ import WeddingAnnouncement3 from "./components/WeddingAnnouncement3";
 import WeddingAnnouncement4 from "./components/WeddingAnnouncement4";
 import WeddingAnnouncement5 from "./components/WeddingAnnouncement5";
 import RoyalFestivitiesSection from "./components/our-story/RoyalFestivitiesSection";
+import RingCeremonySection from "./components/hero-intro/RingCeremonySection";
+import RoyalKansalSection from "./components/hero-intro/RoyalKansalSection";
+import ShivaTempleSection from "./components/hero-intro/ShivaTempleSection";
+import RoseCountdownSection from "./components/countdown/RoseCountdownSection";
 import SectionHeader from "./components/SectionHeader";
 
 export default function Home() {
@@ -50,6 +54,12 @@ export default function Home() {
             <MarblePalace3DGateway />
             <UdaivilasJharokhaGateway />
           </>
+        ) : activeCategory === "HERO / WEDDING INTRODUCTION" ? (
+          <>
+            <RingCeremonySection />
+            <RoyalKansalSection />
+            <ShivaTempleSection />
+          </>
         ) : activeCategory === "WEDDING ANNOUNCEMENT" ? (
           <>
             <WeddingAnnouncement1 />
@@ -61,6 +71,10 @@ export default function Home() {
         ) : activeCategory === "OUR STORY" ? (
           <>
             <RoyalFestivitiesSection />
+          </>
+        ) : activeCategory === "WEDDING COUNTDOWN" ? (
+          <>
+            <RoseCountdownSection />
           </>
         ) : (
           <section className="w-full bg-white text-black border-b border-gray-200">

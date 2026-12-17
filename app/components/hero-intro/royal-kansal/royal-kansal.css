@@ -1,0 +1,75 @@
+/* Standalone styles for Royal Palace Engagement Hero Introduction */
+.rk-root {
+  --rk-sandstone: #f3e4cf;
+  --rk-gold: #d7a648;
+  --rk-maroon: #630f12;
+  --rk-green: #1c5f14;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.rk-font-serif {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.rk-font-script {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive;
+}
+
+.rk-font-devanagari {
+  font-family: var(--font-devanagari), "Tiro Devanagari Hindi", serif;
+}
+
+@keyframes rk-petal-shower {
+  0% {
+    transform: translate3d(0, -10cqw, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(var(--rk-dx, 28px), 85cqw, 0) rotate(185deg);
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(calc(var(--rk-dx, 28px) * 1.4), 182cqw, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.rk-petal {
+  will-change: transform, opacity;
+  animation: rk-petal-shower var(--rk-time, 8.5s) linear var(--rk-delay, 0s) infinite;
+}
+
+@keyframes rk-twinkle {
+  0%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.95;
+  }
+}
+
+.rk-sparkle {
+  will-change: transform, opacity;
+  animation: rk-twinkle var(--rk-time, 3.2s) ease-in-out var(--rk-delay, 0s) infinite;
+}
+
+.rk-paused .rk-petal,
+.rk-paused .rk-sparkle {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-petal,
+  .rk-sparkle {
+    animation: none !important;
+  }
+}

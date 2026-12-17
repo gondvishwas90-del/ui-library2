@@ -3,7 +3,6 @@
 import React from "react";
 import SectionHeader from "../SectionHeader";
 import RoyalFestivitiesStory from "./royal-festivities/RoyalFestivitiesStory";
-import RoyalFestivitiesCodeViewer from "./RoyalFestivitiesCodeViewer";
 
 export default function RoyalFestivitiesSection() {
   return (
@@ -14,7 +13,6 @@ export default function RoyalFestivitiesSection() {
         description="Scroll-driven vintage car track, 3-layer unrolling velvet scrolls & rotating corner mandalas"
       />
       <RoyalFestivitiesStory />
-      <RoyalFestivitiesCodeViewer />
     </div>
   );
 }

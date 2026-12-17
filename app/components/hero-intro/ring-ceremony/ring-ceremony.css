@@ -1,0 +1,99 @@
+/* Standalone styles for 3D Ring Ceremony Hero Introduction */
+.rc-root {
+  --rc-ivory: #faf5ec;
+  --rc-champagne: #f2e4cf;
+  --rc-gold: #c9a15d;
+  --rc-bronze: #635327;
+  --rc-emerald: #1f4219;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.rc-font-serif {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.rc-font-display {
+  font-family: var(--font-cinzel-decorative), "Cinzel Decorative", Georgia, serif;
+}
+
+.rc-font-script {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive;
+}
+
+@keyframes rc-petal-drift {
+  0% {
+    transform: translate3d(0, -8%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  55% {
+    transform: translate3d(var(--rc-dx, 24px), 52cqw, 0) rotate(170deg);
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(calc(var(--rc-dx, 24px) * 1.4), 178cqw, 0) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+.rc-petal {
+  will-change: transform, opacity;
+  animation: rc-petal-drift var(--rc-time, 12s) linear var(--rc-delay, 0s) infinite;
+}
+
+@keyframes rc-glint-star {
+  0%,
+  100% {
+    transform: scale(0.45) rotate(0deg);
+    opacity: 0.35;
+  }
+  45% {
+    transform: scale(1.22) rotate(22deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.7) rotate(45deg);
+    opacity: 0.65;
+  }
+}
+
+.rc-glint {
+  will-change: transform, opacity;
+  animation: rc-glint-star var(--rc-time, 2.4s) ease-in-out var(--rc-delay, 0s) infinite;
+}
+
+@keyframes rc-mote {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate3d(var(--rc-mx, 10px), -22px, 0) scale(1.25);
+    opacity: 0.85;
+  }
+}
+
+.rc-mote {
+  will-change: transform, opacity;
+  animation: rc-mote var(--rc-time, 4.6s) ease-in-out var(--rc-delay, 0s) infinite;
+}
+
+.rc-paused .rc-petal,
+.rc-paused .rc-glint,
+.rc-paused .rc-mote {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-petal,
+  .rc-glint,
+  .rc-mote {
+    animation: none !important;
+  }
+}

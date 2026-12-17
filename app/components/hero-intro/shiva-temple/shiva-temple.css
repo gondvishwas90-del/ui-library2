@@ -1,0 +1,76 @@
+/* Standalone styles for Shiva Theme Engagement Hero Introduction */
+.st-root {
+  --st-aqua: #d5f0f5;
+  --st-navy: #143652;
+  --st-teal: #175c79;
+  --st-crimson: #9e1b24;
+  --st-gold: #c9973b;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.st-font-serif {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.st-font-display {
+  font-family: var(--font-cinzel-decorative), "Cinzel Decorative", Georgia, serif;
+}
+
+.st-font-script {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive;
+}
+
+.st-font-devanagari {
+  font-family: var(--font-devanagari), "Tiro Devanagari Hindi", serif;
+}
+
+@keyframes st-bubble-rise {
+  0% {
+    transform: translate3d(0, 12cqw, 0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--st-dx, 14px), -140cqw, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.st-bubble {
+  will-change: transform, opacity;
+  animation: st-bubble-rise var(--st-time, 9s) linear var(--st-delay, 0s) infinite;
+}
+
+@keyframes st-sunflare {
+  0%,
+  100% {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.18) rotate(20deg);
+    opacity: 1;
+  }
+}
+
+.st-flare {
+  will-change: transform, opacity;
+  animation: st-sunflare var(--st-time, 2.8s) ease-in-out var(--st-delay, 0s) infinite;
+}
+
+.st-paused .st-bubble,
+.st-paused .st-flare {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-bubble,
+  .st-flare {
+    animation: none !important;
+  }
+}
