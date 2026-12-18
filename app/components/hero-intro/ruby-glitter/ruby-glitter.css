@@ -1,0 +1,122 @@
+/* Standalone styles for The Ruby Hour Wedding Introduction */
+.rh-root {
+  --rh-night: #1a0207;
+  --rh-cherry: #2c050c;
+  --rh-velvet: #4a0915;
+  --rh-ruby: #8f1426;
+  --rh-garnet: #b3263a;
+  --rh-gold: #d9b47c;
+  --rh-gold2: #f3dcae;
+  --rh-pearl: #f7eee6;
+  --rh-ink: #3b0710;
+  color: var(--rh-pearl);
+}
+
+.rh-font-script {
+  font-family: var(--font-corinthia), var(--font-great-vibes), cursive;
+}
+
+.rh-font-disp {
+  font-family: var(--font-gilda), var(--font-cinzel), Georgia, serif;
+}
+
+.rh-font-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.rh-font-sans {
+  font-family: var(--font-albert), system-ui, sans-serif;
+}
+
+/* Lush draped burgundy silk CSS backdrop matching velvet & satin sheen */
+.rh-silk-bg {
+  background-color: #3d0611;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 15% 18%, rgba(162, 34, 58, 0.55) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 65% at 86% 24%, rgba(182, 46, 70, 0.42) 0%, transparent 58%),
+    radial-gradient(ellipse 110% 45% at 45% 58%, rgba(28, 2, 7, 0.85) 0%, transparent 72%),
+    radial-gradient(ellipse 80% 50% at 75% 82%, rgba(138, 22, 42, 0.48) 0%, transparent 60%),
+    linear-gradient(135deg, #210308 0%, #580b1b 32%, #1d0206 54%, #6a1023 78%, #1f0308 100%);
+}
+
+/* Warm cotton cream paper surface with subtle grain */
+.rh-paper-surface {
+  background-color: #f8f1e9;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, #fdf9f4 0%, #f3eae0 100%);
+}
+
+.rh-curtain-left {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(16, 1, 4, 0.92) 0px,
+    rgba(72, 10, 22, 0.78) 9px,
+    rgba(24, 2, 6, 0.95) 18px
+  );
+  box-shadow: inset -12px 0 24px rgba(10, 0, 2, 0.85);
+}
+
+.rh-curtain-right {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(24, 2, 6, 0.95) 0px,
+    rgba(72, 10, 22, 0.78) 9px,
+    rgba(16, 1, 4, 0.92) 18px
+  );
+  box-shadow: inset 12px 0 24px rgba(10, 0, 2, 0.85);
+}
+
+@keyframes rhWipeReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.25;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+.rh-wipe-bride {
+  clip-path: inset(0 100% 0 0);
+  animation: rhWipeReveal 1.65s cubic-bezier(0.45, 0.05, 0.3, 1) 0.35s forwards;
+}
+
+.rh-wipe-groom {
+  clip-path: inset(0 100% 0 0);
+  animation: rhWipeReveal 1.65s cubic-bezier(0.45, 0.05, 0.3, 1) 1.3s forwards;
+}
+
+@keyframes rhSparkFloat {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(var(--rh-dx, 6px), -14px, 0) scale(1.2);
+  }
+}
+
+.rh-spark {
+  will-change: transform, opacity;
+  animation: rhSparkFloat var(--rh-t, 3.6s) ease-in-out var(--rh-d, 0s) infinite;
+}
+
+.rh-paused .rh-spark {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-wipe-bride,
+  .rh-wipe-groom {
+    clip-path: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .rh-spark {
+    animation: none !important;
+  }
+}

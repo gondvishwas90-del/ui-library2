@@ -9,6 +9,13 @@ import {
   Tiro_Devanagari_Hindi,
   Jost,
   Forum,
+  Allura,
+  Dancing_Script,
+  Playfair_Display,
+  Lora,
+  Corinthia,
+  Gilda_Display,
+  Albert_Sans,
 } from "next/font/google";
 import { Agentation } from "agentation";
 import "./globals.css";
@@ -66,6 +73,49 @@ const forum = Forum({
   weight: "400",
 });
 
+const allura = Allura({
+  variable: "--font-allura",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const dancingScript = Dancing_Script({
+  variable: "--font-dancing-script",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+});
+
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+});
+
+const lora = Lora({
+  variable: "--font-lora",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+});
+
+const corinthia = Corinthia({
+  variable: "--font-corinthia",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const gildaDisplay = Gilda_Display({
+  variable: "--font-gilda",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const albertSans = Albert_Sans({
+  variable: "--font-albert",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
 export const metadata: Metadata = {
   title: "ui-library",
   description: "Editorial & Interactive UI Component Library",
@@ -75,7 +125,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${cinzelDecorative.variable} ${cinzel.variable} ${greatVibes.variable} ${cormorantGaramond.variable} ${tiroDevanagari.variable} ${jost.variable} ${forum.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${cinzelDecorative.variable} ${cinzel.variable} ${greatVibes.variable} ${cormorantGaramond.variable} ${tiroDevanagari.variable} ${jost.variable} ${forum.variable} ${allura.variable} ${dancingScript.variable} ${playfairDisplay.variable} ${lora.variable} ${corinthia.variable} ${gildaDisplay.variable} ${albertSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

@@ -1,0 +1,121 @@
+/* Standalone styles for Royal Emerald — Wedding Introduction */
+.re-root {
+  --re-bg: #f2e9de;
+  --re-card: #ece0d0;
+  --re-emerald: #4b6b5c;
+  --re-emerald-deep: #20372e;
+  --re-ink: #2f4a3d;
+  --re-ink-muted: rgba(47, 74, 61, 0.85);
+  --re-gold: #a98d52;
+  --re-gold-light: #e4cfa3;
+  --re-divider: rgba(47, 74, 61, 0.35);
+  background-color: var(--re-bg);
+  color: var(--re-emerald-deep);
+}
+
+.re-font-allura {
+  font-family: var(--font-allura), var(--font-great-vibes), cursive;
+}
+
+.re-font-dancing {
+  font-family: var(--font-dancing-script), var(--font-great-vibes), cursive;
+}
+
+.re-font-playfair {
+  font-family: var(--font-playfair), var(--font-cormorant), Georgia, serif;
+}
+
+.re-font-cormorant {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.re-font-lora {
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+/* Warm tactile linen grain texture */
+.re-linen-surface {
+  background-color: #f2e9de;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(169, 141, 82, 0.03) 0px,
+      rgba(169, 141, 82, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(75, 107, 92, 0.02) 0px,
+      rgba(75, 107, 92, 0.02) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(255, 251, 245, 0.65) 0%,
+      rgba(232, 219, 200, 0.45) 100%
+    );
+}
+
+/* Rich sage-emerald woven cloth surface */
+.re-cloth-surface {
+  background-color: #466658;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(16, 32, 25, 0.05) 0px,
+      rgba(16, 32, 25, 0.05) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    radial-gradient(circle at 50% 45%, #557969 0%, #3d5b4d 65%, #2f493d 100%);
+}
+
+/* Gold 60x60 cross-grain overlay matching reference background */
+.re-cross-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 24v12M24 30h12' stroke='%23c9a96e' stroke-width='1' stroke-opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.re-opening-shadow {
+  text-shadow: 0 2px 14px rgba(250, 243, 230, 0.78);
+}
+
+.re-welcome-shadow {
+  text-shadow: 0 1px 6px rgba(250, 243, 230, 0.65);
+}
+
+.re-gold-line-left {
+  background: linear-gradient(to right, transparent, #a98d52);
+}
+
+.re-gold-line-right {
+  background: linear-gradient(to left, transparent, #a98d52);
+}
+
+@keyframes reScrollBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.re-scroll-bob {
+  animation: reScrollBob 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .re-scroll-bob {
+    animation: none !important;
+  }
+}

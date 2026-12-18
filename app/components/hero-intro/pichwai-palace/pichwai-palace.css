@@ -1,0 +1,146 @@
+/* Standalone styles for Pichwai Palace Lakeside Wedding Introduction */
+.pw-root {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.pw-font-script {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive;
+}
+
+.pw-font-serif {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.pw-font-caps {
+  font-family: var(--font-cinzel), "Cinzel", Georgia, serif;
+}
+
+@keyframes pwPetalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10%, 0) rotate(0deg) scale(0.85);
+  }
+  12% {
+    opacity: var(--pw-o, 0.85);
+  }
+  85% {
+    opacity: var(--pw-o, 0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--pw-dx, 28px), 108cqh, 0) rotate(280deg) scale(1);
+  }
+}
+
+.pw-petal {
+  will-change: transform, opacity;
+  animation: pwPetalFall var(--pw-t, 8s) linear var(--pw-d, 0s) infinite;
+}
+
+@keyframes pwStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.pw-star {
+  will-change: transform, opacity;
+  animation: pwStarTwinkle var(--pw-t, 3s) ease-in-out var(--pw-d, 0s) infinite;
+}
+
+@keyframes pwButterflyFlutter {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg) scaleY(1);
+  }
+  25% {
+    transform: translate3d(8px, -6px, 0) rotate(4deg) scaleY(0.72);
+  }
+  50% {
+    transform: translate3d(16px, 2px, 0) rotate(8deg) scaleY(1);
+  }
+  75% {
+    transform: translate3d(6px, 6px, 0) rotate(-4deg) scaleY(0.75);
+  }
+}
+
+.pw-butterfly {
+  will-change: transform;
+  animation: pwButterflyFlutter var(--pw-t, 4.2s) ease-in-out var(--pw-d, 0s) infinite;
+}
+
+@keyframes pwBirdGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12%, 4%, 0) scale(0.92);
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18%, -5%, 0) scale(1.02);
+  }
+}
+
+.pw-birds {
+  will-change: transform, opacity;
+  animation: pwBirdGlide 9s ease-in-out infinite;
+}
+
+@keyframes pwBaraatMarch {
+  0% {
+    transform: translate3d(-96%, 0, 0);
+  }
+  100% {
+    transform: translate3d(104%, 0, 0);
+  }
+}
+
+.pw-baraat-march {
+  will-change: transform;
+  animation: pwBaraatMarch 13s linear infinite;
+}
+
+@keyframes pwBaraatBounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.2px);
+  }
+}
+
+.pw-baraat-bounce {
+  animation: pwBaraatBounce 0.72s ease-in-out infinite;
+}
+
+.pw-paused .pw-petal,
+.pw-paused .pw-star,
+.pw-paused .pw-butterfly,
+.pw-paused .pw-birds,
+.pw-paused .pw-baraat-march,
+.pw-paused .pw-baraat-bounce {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-petal,
+  .pw-star,
+  .pw-butterfly,
+  .pw-birds,
+  .pw-baraat-march,
+  .pw-baraat-bounce {
+    animation: none !important;
+  }
+}
